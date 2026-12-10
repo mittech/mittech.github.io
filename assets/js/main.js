@@ -1,13 +1,12 @@
 /**
- * Mit Prajapati — Portfolio Interactions & Configuration Hydration
- * Vanilla JavaScript (zero framework dependencies)
+ * Mit Prajapati — Portfolio Application Script
+ * Modular, dependency-free Vanilla JavaScript with safe DOM construction.
  */
 
 (function () {
   "use strict";
 
   const config = window.PORTFOLIO_CONFIG || {};
-  const isDraftPreview = new URLSearchParams(window.location.search).get("preview") === "drafts";
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,8 +31,91 @@
     return el;
   }
 
+  function createSvgIcon(type) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    const paths = {
+      code: ["M16 18l6-6-6-6", "M8 6l-6 6 6 6"],
+      layers: ["M12 2L2 7l10 5 10-5-10-5z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"],
+      server: [
+        "M2 4h20v6H2z",
+        "M2 14h20v6H2z",
+        "M6 7h.01",
+        "M6 17h.01"
+      ],
+      database: [
+        "M12 3c4.97 0 9 1.34 9 3s-4.03 3-9 3-9-1.34-9-3 4.03-3 9-3z",
+        "M3 6v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6",
+        "M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"
+      ],
+      terminal: ["M4 17l6-6-6-6", "M12 19h8"],
+      plug: ["M12 22v-5", "M9 8V2", "M15 8V2", "M18 8v5a6 6 0 0 1-12 0V8z"],
+      cart: [
+        "M6 6h15l-1.5 9h-12z",
+        "M6 6L4 3H2",
+        "M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
+        "M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
+      ],
+      layout: ["M3 3h18v18H3z", "M3 9h18", "M9 21V9"],
+      check: ["M9 11l3 3L22 4", "M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"],
+      wrench: [
+        "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+      ],
+      shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"]
+    };
+
+    const list = paths[type] || paths.code;
+    list.forEach((d) => {
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+
   /* ========================================================================
-     1. Hydrate Profile, Availability, Resume & Verified Contact Links
+     1. Optional SEO Verification / Analytics (Only when configured)
+     ======================================================================== */
+  function initOptionalAnalytics() {
+    const seo = config.seo || {};
+    if (isNonEmptyString(seo.googleSearchConsoleVerification)) {
+      const meta = document.createElement("meta");
+      meta.name = "google-site-verification";
+      meta.content = seo.googleSearchConsoleVerification.trim();
+      document.head.appendChild(meta);
+    }
+
+    if (isNonEmptyString(seo.googleAnalyticsId)) {
+      const gaId = seo.googleAnalyticsId.trim();
+      if (/^G-[A-Z0-9]+$/i.test(gaId)) {
+        const gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+        document.head.appendChild(gaScript);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag("js", new Date());
+        window.gtag("config", gaId);
+      }
+    }
+  }
+
+  /* ========================================================================
+     2. Hydrate Profile, Resume, Contact Channels & Form Mode
      ======================================================================== */
   function hydrateConfiguration() {
     const profile = config.profile || {};
@@ -44,10 +126,12 @@
     const textBindings = {
       fullName: profile.fullName,
       professionalTitle: profile.professionalTitle,
+      positioningLine: profile.positioningLine,
       yearsOfExperience:
         typeof profile.yearsOfExperience === "number" ? String(profile.yearsOfExperience) : null,
       location: profile.location,
-      availabilityText: availability.statusText
+      languages: profile.languages,
+      availabilityText: availability.badgeText
     };
 
     Object.keys(textBindings).forEach((key) => {
@@ -58,38 +142,72 @@
       });
     });
 
-    // Availability dot state
-    const availabilityPill = document.getElementById("availability-indicator");
-    if (availabilityPill && availability.isAvailable === false) {
-      availabilityPill.classList.add("is-unavailable");
-    }
+    // Resume buttons across Nav, Mobile Nav, Hero, and Contact
+    const resumeIds = ["nav-resume-btn", "mobile-resume-btn", "hero-resume-btn", "contact-resume-btn"];
+    const hasResume = isNonEmptyString(resume.path);
+    resumeIds.forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      if (hasResume) {
+        btn.href = resume.path.trim();
+        if (isNonEmptyString(resume.filename)) {
+          btn.setAttribute("download", resume.filename.trim());
+        }
+        btn.hidden = false;
+      } else {
+        btn.hidden = true;
+      }
+    });
 
-    // Profile photograph (keeps placeholder if photoPath is empty)
+    // Profile image hydration
     const photoEl = document.getElementById("profile-photo");
-    if (photoEl && isNonEmptyString(profile.photoPath)) {
-      photoEl.src = profile.photoPath.trim();
+    const webpSource = document.getElementById("profile-photo-webp");
+    if (webpSource && isNonEmptyString(profile.photoWebpPath)) {
+      webpSource.srcset = profile.photoWebpPath.trim();
+    }
+    if (photoEl && isNonEmptyString(profile.photoFallbackPath)) {
+      photoEl.src = profile.photoFallbackPath.trim();
       if (isNonEmptyString(profile.photoAlt)) {
         photoEl.alt = profile.photoAlt.trim();
       }
     }
 
-    // Resume download button (only shown when a real file path is configured)
-    const resumeBtn = document.getElementById("hero-resume-btn");
-    const resumeLabel = document.getElementById("hero-resume-label");
-    if (resumeBtn) {
-      if (isNonEmptyString(resume.path)) {
-        resumeBtn.href = resume.path.trim();
-        resumeBtn.hidden = false;
-        if (resumeLabel && isNonEmptyString(resume.buttonLabel)) {
-          resumeLabel.textContent = resume.buttonLabel.trim();
-        }
-      } else {
-        resumeBtn.hidden = true;
-      }
-    }
+    // Contact Channels
+    let visibleChannels = 0;
 
-    // Contact links, WhatsApp & email (hide any unconfigured channels)
-    let visibleChannelsCount = 0;
+    if (isNonEmptyString(contact.email)) {
+      const email = contact.email.trim();
+      const mailHref = "mailto:" + email;
+
+      const emailRow = document.getElementById("contact-email-row");
+      const emailLink = document.getElementById("contact-email-link");
+      if (emailRow && emailLink) {
+        emailLink.href = mailHref;
+        emailLink.textContent = email;
+        emailRow.hidden = false;
+      }
+
+      const emailCta = document.getElementById("contact-email-cta");
+      if (emailCta) {
+        emailCta.href = mailHref;
+        emailCta.hidden = false;
+      }
+
+      const heroEmail = document.getElementById("hero-email-link");
+      if (heroEmail) {
+        heroEmail.href = mailHref;
+        heroEmail.hidden = false;
+      }
+
+      const footerEmailItem = document.getElementById("footer-email-item");
+      const footerEmail = document.getElementById("footer-email");
+      if (footerEmailItem && footerEmail) {
+        footerEmail.href = mailHref;
+        footerEmailItem.hidden = false;
+      }
+
+      visibleChannels += 1;
+    }
 
     if (isSafeExternalUrl(contact.whatsappUrl)) {
       const waHref = contact.whatsappUrl.trim();
@@ -105,15 +223,16 @@
         waRow.hidden = false;
       }
 
-      const waCard = document.getElementById("channel-whatsapp-card");
-      const waBtn = document.getElementById("channel-whatsapp-btn");
-      const waNumberEl = document.getElementById("channel-whatsapp-number");
-      if (waCard && waBtn) {
-        waBtn.href = waHref;
-        waCard.hidden = false;
-        if (waNumberEl && isNonEmptyString(contact.whatsappNumber)) {
-          waNumberEl.textContent = contact.whatsappNumber.trim();
-        }
+      const waCta = document.getElementById("contact-whatsapp-cta");
+      if (waCta) {
+        waCta.href = waHref;
+        waCta.hidden = false;
+      }
+
+      const heroWa = document.getElementById("hero-whatsapp-link");
+      if (heroWa) {
+        heroWa.href = waHref;
+        heroWa.hidden = false;
       }
 
       const footerWaItem = document.getElementById("footer-whatsapp-item");
@@ -123,47 +242,13 @@
         footerWaItem.hidden = false;
       }
 
-      visibleChannelsCount += 1;
-    }
-
-    if (isNonEmptyString(contact.email)) {
-      const email = contact.email.trim();
-      const mailHref = "mailto:" + email;
-      const mailSubjectHref =
-        mailHref + "?subject=" + encodeURIComponent("Project Inquiry - PHP / Laravel Development");
-
-      const emailRow = document.getElementById("contact-email-row");
-      const emailLink = document.getElementById("contact-email-link");
-      if (emailRow && emailLink) {
-        emailLink.href = mailSubjectHref;
-        emailLink.textContent = email;
-        emailRow.hidden = false;
-      }
-
-      const emailCard = document.getElementById("channel-email-card");
-      const emailBtn = document.getElementById("channel-email-btn");
-      const emailTextEl = document.getElementById("channel-email-address");
-      if (emailCard && emailBtn) {
-        emailBtn.href = mailSubjectHref;
-        emailCard.hidden = false;
-        if (emailTextEl) {
-          emailTextEl.textContent = email;
-        }
-      }
-
-      const footerEmailItem = document.getElementById("footer-email-item");
-      const footerEmail = document.getElementById("footer-email");
-      if (footerEmailItem && footerEmail) {
-        footerEmail.href = mailSubjectHref;
-        footerEmailItem.hidden = false;
-      }
-
-      visibleChannelsCount += 1;
+      visibleChannels += 1;
     }
 
     const socialMappings = [
       {
         url: contact.linkedinUrl,
+        heroId: "hero-linkedin-link",
         contactItem: "link-linkedin-item",
         contactLink: "link-linkedin",
         footerItem: "footer-linkedin-item",
@@ -171,6 +256,7 @@
       },
       {
         url: contact.githubUrl,
+        heroId: "hero-github-link",
         contactItem: "link-github-item",
         contactLink: "link-github",
         footerItem: "footer-github-item",
@@ -178,18 +264,27 @@
       },
       {
         url: contact.hubstaffTalentUrl,
+        heroId: null,
         contactItem: "link-hubstaff-item",
         contactLink: "link-hubstaff",
-        footerItem: "footer-hubstaff-item",
-        footerLink: "footer-hubstaff"
+        footerItem: null,
+        footerLink: null
       }
     ];
 
-    let visibleSocialCount = 0;
+    let visibleProfiles = 0;
     socialMappings.forEach((item) => {
-      if (!isSafeExternalUrl(item.url)) return;
-      const safeUrl = item.url.trim();
+      const valid = isSafeExternalUrl(item.url);
+      if (item.heroId) {
+        const heroEl = document.getElementById(item.heroId);
+        if (heroEl) {
+          if (valid) heroEl.href = item.url.trim();
+          heroEl.hidden = !valid;
+        }
+      }
+      if (!valid) return;
 
+      const safeUrl = item.url.trim();
       const cItem = document.getElementById(item.contactItem);
       const cLink = document.getElementById(item.contactLink);
       if (cItem && cLink) {
@@ -197,72 +292,78 @@
         cItem.hidden = false;
       }
 
-      const fItem = document.getElementById(item.footerItem);
-      const fLink = document.getElementById(item.footerLink);
-      if (fItem && fLink) {
-        fLink.href = safeUrl;
-        fItem.hidden = false;
+      if (item.footerItem && item.footerLink) {
+        const fItem = document.getElementById(item.footerItem);
+        const fLink = document.getElementById(item.footerLink);
+        if (fItem && fLink) {
+          fLink.href = safeUrl;
+          fItem.hidden = false;
+        }
       }
 
-      visibleSocialCount += 1;
-      visibleChannelsCount += 1;
+      visibleProfiles += 1;
+      visibleChannels += 1;
     });
 
-    const contactLinksBlock = document.getElementById("contact-links-block");
-    if (contactLinksBlock && visibleSocialCount > 0) {
-      contactLinksBlock.hidden = false;
+    const contactProfilesBlock = document.getElementById("contact-links-block");
+    if (contactProfilesBlock && visibleProfiles > 0) {
+      contactProfilesBlock.hidden = false;
     }
 
     const footerSocialList = document.getElementById("footer-social-list");
-    if (footerSocialList && visibleChannelsCount > 0) {
+    if (footerSocialList && visibleChannels > 0) {
       footerSocialList.hidden = false;
     }
 
-    const emptyHint = document.getElementById("contact-links-empty-note");
-    if (emptyHint && visibleChannelsCount > 0) {
-      emptyHint.hidden = true;
+    // Contact Form mode copy
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const modeNote = document.getElementById("contact-form-mode-note");
+    if (isSafeExternalUrl(contact.formspreeEndpoint)) {
+      if (submitBtn) submitBtn.textContent = "Send Message";
+      if (modeNote) {
+        modeNote.textContent = "Messages are delivered securely to Mit Prajapati.";
+      }
     }
   }
 
   /* ========================================================================
-     2. Theme Toggle (Optional Dark Mode with LocalStorage Persistence)
+     3. Light / Dark Theme Switcher
      ======================================================================== */
   function initThemeToggle() {
     const toggleBtn = document.getElementById("theme-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (!toggleBtn) return;
 
-    function syncButtonState() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      toggleBtn.setAttribute("aria-pressed", String(isDark));
+    function syncThemeUi() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const isLight = current === "light";
+      toggleBtn.setAttribute("aria-pressed", String(isLight));
       toggleBtn.setAttribute(
         "aria-label",
-        isDark ? "Switch to light theme" : "Switch to dark theme"
+        isLight ? "Switch to dark theme" : "Switch to light theme"
       );
+      if (themeMeta) {
+        themeMeta.setAttribute("content", isLight ? "#F8FAFC" : "#0F172A");
+      }
     }
 
-    syncButtonState();
+    syncThemeUi();
 
     toggleBtn.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const nextTheme = isDark ? "light" : "dark";
-      if (nextTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        document.documentElement.setAttribute("data-bs-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        document.documentElement.removeAttribute("data-bs-theme");
-      }
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
       try {
-        localStorage.setItem("portfolio-theme", nextTheme);
+        localStorage.setItem("portfolio-theme", next);
       } catch (e) {
         // Ignore storage restrictions
       }
-      syncButtonState();
+      syncThemeUi();
     });
   }
 
   /* ========================================================================
-     3. Responsive Mobile Navigation & Active Link Highlighting
+     4. Mobile Navigation & Scroll Spy
      ======================================================================== */
   function initNavigation() {
     const header = document.getElementById("site-header");
@@ -270,7 +371,7 @@
     const mobilePanel = document.getElementById("mobile-nav-panel");
     const mobileLinks = document.querySelectorAll(".mobile-nav-panel a");
     const desktopLinks = document.querySelectorAll(".primary-nav .nav-link");
-    const allMobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
 
     function closeMobileMenu() {
       if (!menuToggle || !mobilePanel) return;
@@ -279,26 +380,19 @@
       mobilePanel.hidden = true;
     }
 
-    function openMobileMenu() {
-      if (!menuToggle || !mobilePanel) return;
-      menuToggle.setAttribute("aria-expanded", "true");
-      menuToggle.setAttribute("aria-label", "Close navigation menu");
-      mobilePanel.hidden = false;
-    }
-
     if (menuToggle && mobilePanel) {
       menuToggle.addEventListener("click", () => {
         const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
         if (isOpen) {
           closeMobileMenu();
         } else {
-          openMobileMenu();
+          menuToggle.setAttribute("aria-expanded", "true");
+          menuToggle.setAttribute("aria-label", "Close navigation menu");
+          mobilePanel.hidden = false;
         }
       });
 
-      mobileLinks.forEach((link) => {
-        link.addEventListener("click", closeMobileMenu);
-      });
+      mobileLinks.forEach((link) => link.addEventListener("click", closeMobileMenu));
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
@@ -308,39 +402,26 @@
       });
 
       window.addEventListener("resize", () => {
-        if (window.innerWidth >= 992) {
-          closeMobileMenu();
-        }
+        if (window.innerWidth >= 1024) closeMobileMenu();
       });
     }
 
-    // Header scroll shadow
     function updateHeaderShadow() {
       if (!header) return;
-      if (window.scrollY > 12) {
-        header.classList.add("is-scrolled");
-      } else {
-        header.classList.remove("is-scrolled");
-      }
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
     }
-
     updateHeaderShadow();
     window.addEventListener("scroll", updateHeaderShadow, { passive: true });
 
-    // Active section highlight
-    const sectionIds = ["home", "about", "services", "projects", "experience", "contact"];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const sectionIds = ["home", "about", "skills", "projects", "experience", "services", "contact"];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
     function setActiveLink(activeId) {
       desktopLinks.forEach((link) => {
-        const matches = link.getAttribute("href") === "#" + activeId;
-        link.classList.toggle("active", matches);
+        link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
       });
-      allMobileNavLinks.forEach((link) => {
-        const matches = link.getAttribute("href") === "#" + activeId;
-        link.classList.toggle("active", matches);
+      mobileNavLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
       });
     }
 
@@ -348,193 +429,154 @@
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveLink(entry.target.id);
-            }
+            if (entry.isIntersecting) setActiveLink(entry.target.id);
           });
         },
-        {
-          rootMargin: "-30% 0px -55% 0px",
-          threshold: 0
-        }
+        { rootMargin: "-28% 0px -58% 0px", threshold: 0 }
       );
-
       sections.forEach((section) => observer.observe(section));
     }
   }
 
   /* ========================================================================
-     4. Accessible FAQ Accordion
+     5. Categorized Technical Skills
      ======================================================================== */
-  function initFaqAccordion() {
-    const triggers = Array.from(document.querySelectorAll(".faq-trigger"));
-    if (triggers.length === 0) return;
+  function initSkills() {
+    const grid = document.getElementById("skills-grid");
+    const groups = Array.isArray(config.skills) ? config.skills : [];
+    if (!grid || groups.length === 0) return;
 
-    function setPanelState(trigger, isOpen) {
-      const panelId = trigger.getAttribute("aria-controls");
-      const panel = panelId ? document.getElementById(panelId) : null;
-      trigger.setAttribute("aria-expanded", String(isOpen));
-      if (panel) {
-        panel.classList.toggle("is-open", isOpen);
-      }
-    }
+    grid.textContent = "";
+    groups.forEach((group) => {
+      const card = createEl("article", "skill-card");
+      card.setAttribute("data-reveal", "");
 
-    triggers.forEach((trigger, index) => {
-      setPanelState(trigger, false);
+      const head = createEl("div", "skill-card-head");
+      const iconBox = createEl("span", "skill-icon-box");
+      iconBox.appendChild(createSvgIcon(group.icon || "code"));
+      head.appendChild(iconBox);
+      head.appendChild(createEl("h3", "skill-card-title", group.category || ""));
+      card.appendChild(head);
 
-      trigger.addEventListener("click", () => {
-        const isCurrentlyOpen = trigger.getAttribute("aria-expanded") === "true";
-        triggers.forEach((otherTrigger) => {
-          if (otherTrigger !== trigger) {
-            setPanelState(otherTrigger, false);
-          }
-        });
-        setPanelState(trigger, !isCurrentlyOpen);
+      const ul = createEl("ul", "tech-tag-list");
+      (group.items || []).forEach((item) => {
+        if (isNonEmptyString(item)) ul.appendChild(createEl("li", "tech-tag", item));
       });
-
-      trigger.addEventListener("keydown", (event) => {
-        let targetIndex = null;
-        if (event.key === "ArrowDown") {
-          targetIndex = (index + 1) % triggers.length;
-        } else if (event.key === "ArrowUp") {
-          targetIndex = (index - 1 + triggers.length) % triggers.length;
-        } else if (event.key === "Home") {
-          targetIndex = 0;
-        } else if (event.key === "End") {
-          targetIndex = triggers.length - 1;
-        }
-        if (targetIndex !== null) {
-          event.preventDefault();
-          triggers[targetIndex].focus();
-        }
-      });
+      card.appendChild(ul);
+      grid.appendChild(card);
     });
   }
 
   /* ========================================================================
-     5. Reusable Projects Showcase, Category Filter & Case Study Modal
+     6. Data-Driven Featured Projects & Case Study Modal
      ======================================================================== */
   function initProjects() {
     const allProjects = Array.isArray(config.projects) ? config.projects : [];
-    const visibleProjects = allProjects.filter((project) =>
-      isDraftPreview ? Boolean(project && project.title) : Boolean(project && project.published === true)
-    );
+    const published = allProjects.filter((p) => p && p.published === true);
 
     const gridEl = document.getElementById("projects-grid");
     const filtersEl = document.getElementById("project-filters");
     const emptyEl = document.getElementById("projects-empty-state");
-    const draftBanner = document.getElementById("projects-draft-banner");
 
     const modalEl = document.getElementById("case-modal");
     const modalTitleEl = document.getElementById("case-modal-title");
     const modalCategoryEl = document.getElementById("case-modal-category");
+    const modalMetaEl = document.getElementById("case-modal-meta");
     const modalBodyEl = document.getElementById("case-modal-body");
     const modalCloseBtn = document.getElementById("case-modal-close");
 
-    let lastFocusedTrigger = null;
+    let lastFocusedBtn = null;
 
-    if (!gridEl || !emptyEl) return;
-
-    if (isDraftPreview && draftBanner && visibleProjects.length > 0) {
-      draftBanner.hidden = false;
-    }
-
-    if (visibleProjects.length === 0) {
-      emptyEl.hidden = false;
-      gridEl.hidden = true;
-      if (filtersEl) filtersEl.hidden = true;
-      return;
-    }
-
-    emptyEl.hidden = true;
-    gridEl.hidden = false;
+    if (!gridEl) return;
 
     function closeCaseModal() {
       if (!modalEl) return;
       modalEl.hidden = true;
       document.body.style.overflow = "";
-      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-        lastFocusedTrigger.focus();
+      if (lastFocusedBtn && typeof lastFocusedBtn.focus === "function") {
+        lastFocusedBtn.focus();
       }
     }
 
-    function addModalTextSection(container, heading, text) {
+    function addModalText(container, heading, text) {
       if (!isNonEmptyString(text)) return;
-      const section = createEl("div", "case-modal-section");
-      section.appendChild(createEl("h4", "", heading));
-      section.appendChild(createEl("p", "", text));
-      container.appendChild(section);
+      const sec = createEl("div", "case-modal-section");
+      sec.appendChild(createEl("h4", "", heading));
+      sec.appendChild(createEl("p", "", text));
+      container.appendChild(sec);
     }
 
-    function addModalListSection(container, heading, items) {
+    function addModalList(container, heading, items) {
       if (!Array.isArray(items) || items.length === 0) return;
-      const section = createEl("div", "case-modal-section");
-      section.appendChild(createEl("h4", "", heading));
-      const list = createEl("ul", "");
+      const sec = createEl("div", "case-modal-section");
+      sec.appendChild(createEl("h4", "", heading));
+      const ul = createEl("ul", "");
       items.forEach((item) => {
-        if (isNonEmptyString(item)) {
-          list.appendChild(createEl("li", "", item));
-        }
+        if (isNonEmptyString(item)) ul.appendChild(createEl("li", "", item));
       });
-      section.appendChild(list);
-      container.appendChild(section);
+      sec.appendChild(ul);
+      container.appendChild(sec);
     }
 
     function openCaseModal(project, triggerEl) {
-      if (!modalEl || !modalTitleEl || !modalCategoryEl || !modalBodyEl) return;
-      lastFocusedTrigger = triggerEl || null;
+      if (!modalEl || !modalBodyEl) return;
+      lastFocusedBtn = triggerEl || null;
 
       modalCategoryEl.textContent = project.category || "Case Study";
       modalTitleEl.textContent = project.title || "Project Details";
+      const metaParts = [project.industry, project.role, project.confidentialityStatus].filter(
+        isNonEmptyString
+      );
+      modalMetaEl.textContent = metaParts.join(" · ");
       modalBodyEl.textContent = "";
 
       if (isNonEmptyString(project.screenshot)) {
-        const imgWrap = createEl("div", "case-modal-screenshot");
+        const thumb = createEl("div", "project-thumb");
         const img = document.createElement("img");
         img.src = project.screenshot.trim();
         img.alt = project.screenshotAlt || project.title || "Project screenshot";
         img.loading = "lazy";
-        imgWrap.appendChild(img);
-        modalBodyEl.appendChild(imgWrap);
+        thumb.appendChild(img);
+        modalBodyEl.appendChild(thumb);
       }
 
-      addModalTextSection(modalBodyEl, "Business Requirements", project.businessRequirements);
-      addModalTextSection(modalBodyEl, "Technical Challenges", project.technicalChallenges);
-      addModalListSection(modalBodyEl, "My Responsibilities", project.responsibilities);
-      addModalTextSection(modalBodyEl, "Implemented Solutions", project.implementedSolutions);
+      addModalText(modalBodyEl, "Project Overview", project.overview);
+      addModalText(modalBodyEl, "Business Requirements", project.businessRequirements);
+      addModalList(modalBodyEl, "Responsibilities", project.responsibilities);
+      addModalList(modalBodyEl, "Key Features", project.keyFeatures);
+      addModalText(modalBodyEl, "Technical Challenges", project.technicalChallenges);
+      addModalText(modalBodyEl, "Solutions Implemented", project.solutionsImplemented);
+      addModalText(modalBodyEl, "Database & API Architecture", project.databaseAndApiArchitecture);
+      addModalText(modalBodyEl, "Verified Achievements", project.verifiedAchievements);
 
       if (Array.isArray(project.techStack) && project.techStack.length > 0) {
-        const stackSection = createEl("div", "case-modal-section");
-        stackSection.appendChild(createEl("h4", "", "Technology Stack"));
-        const tagList = createEl("ul", "tech-tag-list mt-2");
-        project.techStack.forEach((tech) => {
-          if (isNonEmptyString(tech)) {
-            tagList.appendChild(createEl("li", "tech-tag", tech));
-          }
+        const stackSec = createEl("div", "case-modal-section");
+        stackSec.appendChild(createEl("h4", "", "Technology Stack"));
+        const ul = createEl("ul", "tech-tag-list");
+        project.techStack.forEach((t) => {
+          if (isNonEmptyString(t)) ul.appendChild(createEl("li", "tech-tag", t));
         });
-        stackSection.appendChild(tagList);
-        modalBodyEl.appendChild(stackSection);
+        stackSec.appendChild(ul);
+        modalBodyEl.appendChild(stackSec);
       }
 
-      addModalTextSection(modalBodyEl, "Verified Outcomes", project.verifiedOutcomes);
-
       if (isSafeExternalUrl(project.liveUrl) || isSafeExternalUrl(project.githubUrl)) {
-        const linkRow = createEl("div", "d-flex flex-wrap gap-2 pt-2");
+        const actions = createEl("div", "project-card-actions");
         if (isSafeExternalUrl(project.liveUrl)) {
-          const liveAnchor = createEl("a", "btn btn-primary", "Visit Live Website");
-          liveAnchor.href = project.liveUrl.trim();
-          liveAnchor.target = "_blank";
-          liveAnchor.rel = "noopener noreferrer";
-          linkRow.appendChild(liveAnchor);
+          const live = createEl("a", "btn btn-primary btn-sm", "Live Demo");
+          live.href = project.liveUrl.trim();
+          live.target = "_blank";
+          live.rel = "noopener noreferrer";
+          actions.appendChild(live);
         }
         if (isSafeExternalUrl(project.githubUrl)) {
-          const gitAnchor = createEl("a", "btn btn-secondary", "View Repository");
-          gitAnchor.href = project.githubUrl.trim();
-          gitAnchor.target = "_blank";
-          gitAnchor.rel = "noopener noreferrer";
-          linkRow.appendChild(gitAnchor);
+          const gh = createEl("a", "btn btn-secondary btn-sm", "View on GitHub");
+          gh.href = project.githubUrl.trim();
+          gh.target = "_blank";
+          gh.rel = "noopener noreferrer";
+          actions.appendChild(gh);
         }
-        modalBodyEl.appendChild(linkRow);
+        modalBodyEl.appendChild(actions);
       }
 
       modalEl.hidden = false;
@@ -545,27 +587,24 @@
     if (modalCloseBtn && modalEl) {
       modalCloseBtn.addEventListener("click", closeCaseModal);
       modalEl.addEventListener("click", (event) => {
-        if (event.target === modalEl) {
-          closeCaseModal();
-        }
+        if (event.target === modalEl) closeCaseModal();
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !modalEl.hidden) {
-          closeCaseModal();
-        }
+        if (event.key === "Escape" && !modalEl.hidden) closeCaseModal();
       });
     }
 
-    function renderProjectCards(selectedCategory) {
+    function renderCards(category) {
       gridEl.textContent = "";
-      const filtered =
-        selectedCategory === "All"
-          ? visibleProjects
-          : visibleProjects.filter((p) => p.category === selectedCategory);
+      const list =
+        category === "All" ? published : published.filter((p) => p.category === category);
 
-      filtered.forEach((project) => {
-        const col = createEl("div", "col-md-6 col-lg-4");
+      if (emptyEl) emptyEl.hidden = list.length > 0;
+      if (list.length === 0) return;
+
+      list.forEach((project) => {
         const card = createEl("article", "project-card");
+        card.setAttribute("data-reveal", "");
 
         if (isNonEmptyString(project.screenshot)) {
           const thumb = createEl("div", "project-thumb");
@@ -578,55 +617,60 @@
           card.appendChild(thumb);
         }
 
-        const body = createEl("div", "project-card-body");
-        if (isNonEmptyString(project.category)) {
-          body.appendChild(createEl("span", "project-category-tag", project.category));
+        const top = createEl("div", "project-card-top");
+        top.appendChild(createEl("span", "project-category-tag", project.category || "Case Study"));
+        if (isNonEmptyString(project.confidentialityStatus)) {
+          const isPublic = project.confidentialityStatus.toLowerCase().includes("public");
+          top.appendChild(
+            createEl(
+              "span",
+              "project-conf-badge",
+              isPublic ? "Open Source" : "Confidential"
+            )
+          );
         }
-        body.appendChild(createEl("h3", "project-card-title", project.title || "Untitled Project"));
-        body.appendChild(
-          createEl(
-            "p",
-            "project-card-excerpt",
-            project.businessRequirements || project.implementedSolutions || ""
-          )
-        );
+        card.appendChild(top);
+
+        card.appendChild(createEl("h3", "project-card-title", project.title || ""));
+        card.appendChild(createEl("p", "project-card-excerpt", project.overview || ""));
 
         if (Array.isArray(project.techStack) && project.techStack.length > 0) {
-          const stackUl = createEl("ul", "project-stack-mini");
+          const ul = createEl("ul", "project-stack-mini");
           project.techStack.slice(0, 5).forEach((tech) => {
-            if (isNonEmptyString(tech)) {
-              stackUl.appendChild(createEl("li", "", tech));
-            }
+            if (isNonEmptyString(tech)) ul.appendChild(createEl("li", "", tech));
           });
-          body.appendChild(stackUl);
+          card.appendChild(ul);
         }
 
         const actions = createEl("div", "project-card-actions");
-        const detailsBtn = createEl("button", "btn btn-secondary", "View Case Study");
+        const detailsBtn = createEl("button", "btn btn-secondary btn-sm", "View Case Study");
         detailsBtn.type = "button";
         detailsBtn.addEventListener("click", () => openCaseModal(project, detailsBtn));
         actions.appendChild(detailsBtn);
 
-        if (isSafeExternalUrl(project.liveUrl)) {
-          const liveLink = createEl("a", "btn btn-outline", "Live Site");
-          liveLink.href = project.liveUrl.trim();
-          liveLink.target = "_blank";
-          liveLink.rel = "noopener noreferrer";
-          actions.appendChild(liveLink);
+        if (isSafeExternalUrl(project.githubUrl)) {
+          const ghBtn = createEl("a", "btn btn-outline btn-sm", "GitHub");
+          ghBtn.href = project.githubUrl.trim();
+          ghBtn.target = "_blank";
+          ghBtn.rel = "noopener noreferrer";
+          actions.appendChild(ghBtn);
         }
 
-        body.appendChild(actions);
-        card.appendChild(body);
-        col.appendChild(card);
-        gridEl.appendChild(col);
+        if (isSafeExternalUrl(project.liveUrl)) {
+          const liveBtn = createEl("a", "btn btn-outline btn-sm", "Live Demo");
+          liveBtn.href = project.liveUrl.trim();
+          liveBtn.target = "_blank";
+          liveBtn.rel = "noopener noreferrer";
+          actions.appendChild(liveBtn);
+        }
+
+        card.appendChild(actions);
+        gridEl.appendChild(card);
       });
     }
 
-    // Build category filters if there are multiple categories
     const categories = ["All"].concat(
-      Array.from(
-        new Set(visibleProjects.map((p) => p.category).filter(isNonEmptyString))
-      )
+      Array.from(new Set(published.map((p) => p.category).filter(isNonEmptyString)))
     );
 
     if (filtersEl && categories.length > 2) {
@@ -637,59 +681,42 @@
         btn.type = "button";
         btn.setAttribute("aria-pressed", String(idx === 0));
         btn.addEventListener("click", () => {
-          filtersEl.querySelectorAll(".filter-btn").forEach((otherBtn) => {
-            otherBtn.classList.remove("is-active");
-            otherBtn.setAttribute("aria-pressed", "false");
+          filtersEl.querySelectorAll(".filter-btn").forEach((other) => {
+            other.classList.remove("is-active");
+            other.setAttribute("aria-pressed", "false");
           });
           btn.classList.add("is-active");
           btn.setAttribute("aria-pressed", "true");
-          renderProjectCards(cat);
+          renderCards(cat);
         });
         filtersEl.appendChild(btn);
       });
     }
 
-    renderProjectCards("All");
+    renderCards("All");
   }
 
   /* ========================================================================
-     6. Configurable Experience Timeline
+     7. Experience Timeline (Reverse Chronological)
      ======================================================================== */
   function initExperienceTimeline() {
-    const entries = Array.isArray(config.experience) ? config.experience : [];
-    const visibleEntries = entries.filter((entry) =>
-      isDraftPreview ? Boolean(entry && entry.jobTitle) : Boolean(entry && entry.published === true)
+    const container = document.getElementById("experience-timeline");
+    const entries = (Array.isArray(config.experience) ? config.experience : []).filter(
+      (item) => item && item.published === true
     );
+    if (!container || entries.length === 0) return;
 
-    const timelineEl = document.getElementById("experience-timeline");
-    const emptyEl = document.getElementById("experience-empty-state");
-    const draftBanner = document.getElementById("experience-draft-banner");
-
-    if (!timelineEl || !emptyEl) return;
-
-    if (isDraftPreview && draftBanner && visibleEntries.length > 0) {
-      draftBanner.hidden = false;
-    }
-
-    if (visibleEntries.length === 0) {
-      timelineEl.hidden = true;
-      emptyEl.hidden = false;
-      return;
-    }
-
-    emptyEl.hidden = true;
-    timelineEl.hidden = false;
-    timelineEl.textContent = "";
-
-    visibleEntries.forEach((entry) => {
+    container.textContent = "";
+    entries.forEach((entry) => {
       const article = createEl("article", "timeline-entry");
+      article.setAttribute("data-reveal", "");
 
       const meta = createEl("div", "timeline-meta");
       if (isNonEmptyString(entry.employmentDuration)) {
         meta.appendChild(createEl("span", "", entry.employmentDuration));
       }
       if (isNonEmptyString(entry.location)) {
-        meta.appendChild(createEl("span", "", entry.location));
+        meta.appendChild(createEl("span", "timeline-location", entry.location));
       }
       article.appendChild(meta);
 
@@ -699,115 +726,509 @@
       }
 
       if (Array.isArray(entry.responsibilities) && entry.responsibilities.length > 0) {
-        const respList = createEl("ul", "timeline-list");
-        entry.responsibilities.forEach((item) => {
-          if (isNonEmptyString(item)) respList.appendChild(createEl("li", "", item));
+        const ul = createEl("ul", "timeline-list");
+        entry.responsibilities.forEach((r) => {
+          if (isNonEmptyString(r)) ul.appendChild(createEl("li", "", r));
         });
-        article.appendChild(respList);
+        article.appendChild(ul);
+      }
+
+      if (Array.isArray(entry.projectContributions) && entry.projectContributions.length > 0) {
+        article.appendChild(
+          createEl(
+            "p",
+            "timeline-sublabel",
+            "Projects / Platforms: " + entry.projectContributions.join(", ")
+          )
+        );
       }
 
       if (Array.isArray(entry.verifiedAchievements) && entry.verifiedAchievements.length > 0) {
-        const achHeading = createEl("p", "detail-heading mt-2", "Verified Achievements");
-        article.appendChild(achHeading);
-        const achList = createEl("ul", "timeline-list");
-        entry.verifiedAchievements.forEach((item) => {
-          if (isNonEmptyString(item)) achList.appendChild(createEl("li", "", item));
+        const achUl = createEl("ul", "timeline-list");
+        entry.verifiedAchievements.forEach((a) => {
+          if (isNonEmptyString(a)) achUl.appendChild(createEl("li", "", a));
         });
-        article.appendChild(achList);
+        article.appendChild(achUl);
       }
 
       if (Array.isArray(entry.technologies) && entry.technologies.length > 0) {
-        const techList = createEl("ul", "tech-tag-list");
-        entry.technologies.forEach((tech) => {
-          if (isNonEmptyString(tech)) techList.appendChild(createEl("li", "tech-tag", tech));
+        const techUl = createEl("ul", "tech-tag-list");
+        entry.technologies.forEach((t) => {
+          if (isNonEmptyString(t)) techUl.appendChild(createEl("li", "tech-tag", t));
         });
-        article.appendChild(techList);
+        article.appendChild(techUl);
       }
 
-      timelineEl.appendChild(article);
+      container.appendChild(article);
     });
   }
 
   /* ========================================================================
-     7. Copy Email Convenience Action
+     8. Technical Leadership & Engineering Practices
      ======================================================================== */
-  function initDirectContactActions() {
-    const copyBtn = document.getElementById("copy-email-btn");
-    const feedbackEl = document.getElementById("copy-email-feedback");
-    const email = (config.contact && config.contact.email || "").trim();
+  function initLeadershipPractices() {
+    const grid = document.getElementById("leadership-grid");
+    const items = Array.isArray(config.leadershipPractices) ? config.leadershipPractices : [];
+    if (!grid || items.length === 0) return;
 
-    if (!copyBtn || !isNonEmptyString(email)) return;
-
-    let resetTimer = null;
-
-    copyBtn.addEventListener("click", async () => {
-      let copied = false;
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        try {
-          await navigator.clipboard.writeText(email);
-          copied = true;
-        } catch (e) {
-          copied = false;
-        }
-      }
-
-      if (!copied) {
-        const tempInput = document.createElement("input");
-        tempInput.value = email;
-        tempInput.setAttribute("readonly", "");
-        tempInput.style.position = "absolute";
-        tempInput.style.left = "-9999px";
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          copied = document.execCommand("copy");
-        } catch (e) {
-          copied = false;
-        }
-        document.body.removeChild(tempInput);
-      }
-
-      if (feedbackEl) {
-        feedbackEl.textContent = copied
-          ? "Copied " + email + " to your clipboard."
-          : "Please copy manually: " + email;
-      }
-
-      if (copied) {
-        copyBtn.textContent = "Email Copied";
-        if (resetTimer) window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => {
-          copyBtn.textContent = "Copy Email Address";
-        }, 2500);
-      }
+    grid.textContent = "";
+    items.forEach((item, index) => {
+      const card = createEl("article", "practice-card");
+      card.setAttribute("data-reveal", "");
+      card.appendChild(
+        createEl("span", "practice-num", String(index + 1).padStart(2, "0"))
+      );
+      card.appendChild(createEl("h3", "practice-title", item.title || ""));
+      card.appendChild(createEl("p", "practice-desc", item.description || ""));
+      grid.appendChild(card);
     });
   }
 
   /* ========================================================================
-     8. Footer Year, Back-to-Top & Subtle Scroll Reveal
+     9. Consolidated Freelance Services (6 Categories)
      ======================================================================== */
-  function initFooterAndScrollEffects() {
-    const yearEl = document.getElementById("current-year");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
+  function initServices() {
+    const grid = document.getElementById("services-grid");
+    const services = Array.isArray(config.services) ? config.services : [];
+    if (!grid || services.length === 0) return;
+
+    grid.textContent = "";
+    services.forEach((svc) => {
+      const card = createEl("article", "service-card");
+      card.setAttribute("data-reveal", "");
+
+      const iconBox = createEl("span", "service-icon-box");
+      iconBox.appendChild(createSvgIcon(svc.icon || "code"));
+      card.appendChild(iconBox);
+
+      card.appendChild(createEl("h3", "service-title", svc.title || ""));
+      card.appendChild(createEl("p", "service-desc", svc.description || ""));
+
+      if (Array.isArray(svc.deliverables) && svc.deliverables.length > 0) {
+        const ul = createEl("ul", "service-deliverables");
+        svc.deliverables.forEach((d) => {
+          if (isNonEmptyString(d)) ul.appendChild(createEl("li", "", d));
+        });
+        card.appendChild(ul);
+      }
+
+      if (Array.isArray(svc.technologies) && svc.technologies.length > 0) {
+        const techUl = createEl("ul", "tech-tag-list");
+        svc.technologies.forEach((t) => {
+          if (isNonEmptyString(t)) techUl.appendChild(createEl("li", "tech-tag", t));
+        });
+        card.appendChild(techUl);
+      }
+
+      const footer = createEl("div", "service-card-footer");
+      const cta = createEl("a", "btn btn-outline btn-sm", "Discuss Requirement");
+      cta.href = "#contact";
+      cta.addEventListener("click", () => {
+        const subjectInput = document.getElementById("contact-subject");
+        if (subjectInput && !isNonEmptyString(subjectInput.value)) {
+          subjectInput.value = svc.title || "";
+        }
+      });
+      footer.appendChild(cta);
+      card.appendChild(footer);
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ========================================================================
+     10. GitHub & Open Source Section (Public API + Static Fallback)
+     ======================================================================== */
+  async function initGitHubRepos() {
+    const grid = document.getElementById("github-repos-grid");
+    const statusNote = document.getElementById("github-status-note");
+    const profileCta = document.getElementById("github-profile-cta");
+    const ghCfg = config.github || {};
+    const username = isNonEmptyString(ghCfg.username) ? ghCfg.username.trim() : "";
+
+    if (!grid || !username) return;
+
+    if (profileCta && isSafeExternalUrl(ghCfg.profileUrl)) {
+      profileCta.href = ghCfg.profileUrl.trim();
     }
 
-    const backToTopBtn = document.getElementById("back-to-top");
-    if (backToTopBtn) {
-      backToTopBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReducedMotion ? "auto" : "smooth"
-        });
+    function renderRepoCards(repos, sourceLabel) {
+      grid.textContent = "";
+      if (statusNote) statusNote.textContent = sourceLabel;
+
+      repos.forEach((repo) => {
+        if (!repo || !isSafeExternalUrl(repo.html_url)) return;
+        const card = createEl("article", "repo-card");
+
+        const top = createEl("div", "repo-card-top");
+        const link = createEl("a", "repo-name", repo.name || "repository");
+        link.href = repo.html_url.trim();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        top.appendChild(link);
+        card.appendChild(top);
+
+        card.appendChild(
+          createEl(
+            "p",
+            "repo-desc",
+            isNonEmptyString(repo.description)
+              ? repo.description
+              : "PHP & Laravel repository on GitHub."
+          )
+        );
+
+        const meta = createEl("div", "repo-meta-row");
+        if (isNonEmptyString(repo.language)) {
+          const langWrap = createEl("span", "repo-lang");
+          langWrap.appendChild(createEl("span", "lang-dot"));
+          langWrap.appendChild(document.createTextNode(repo.language));
+          meta.appendChild(langWrap);
+        }
+        meta.appendChild(
+          createEl("span", "", "Stars: " + String(repo.stargazers_count || 0))
+        );
+        meta.appendChild(createEl("span", "", "Forks: " + String(repo.forks_count || 0)));
+        card.appendChild(meta);
+
+        grid.appendChild(card);
       });
     }
 
-    const revealTargets = document.querySelectorAll("[data-reveal]");
-    if (revealTargets.length === 0) return;
+    const fallback = Array.isArray(ghCfg.fallbackRepos) ? ghCfg.fallbackRepos : [];
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 4500);
+      const response = await fetch(
+        "https://api.github.com/users/" +
+          encodeURIComponent(username) +
+          "/repos?sort=updated&per_page=8",
+        { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } }
+      );
+      window.clearTimeout(timeoutId);
+
+      if (!response.ok) throw new Error("GitHub API status " + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Invalid GitHub API response");
+
+      const selected = data
+        .filter((r) => r && !r.fork && r.name !== username + ".github.io" && isNonEmptyString(r.language))
+        .slice(0, 4);
+
+      if (selected.length > 0) {
+        renderRepoCards(selected, "Synced live from github.com/" + username);
+        return;
+      }
+      throw new Error("No matching repositories returned");
+    } catch (err) {
+      if (fallback.length > 0) {
+        renderRepoCards(fallback, "Showing verified repository snapshot for @" + username);
+      } else if (statusNote) {
+        statusNote.textContent = "Unable to load GitHub repositories right now.";
+      }
+    }
+  }
+
+  /* ========================================================================
+     11. Education, Certifications & Optional Testimonials
+     ======================================================================== */
+  function initEducationAndTestimonials() {
+    const eduGrid = document.getElementById("education-grid");
+    const eduItems = (Array.isArray(config.education) ? config.education : []).filter(
+      (e) => e && e.published === true
+    );
+    if (eduGrid && eduItems.length > 0) {
+      eduGrid.textContent = "";
+      eduItems.forEach((edu) => {
+        const card = createEl("article", "edu-card");
+        card.appendChild(createEl("h3", "edu-degree", edu.qualification || ""));
+        card.appendChild(createEl("p", "edu-school", edu.institution || ""));
+        if (isNonEmptyString(edu.completionYear)) {
+          card.appendChild(createEl("p", "edu-meta", edu.completionYear));
+        }
+        eduGrid.appendChild(card);
+      });
+    }
+
+    const certWrap = document.getElementById("certifications-wrap");
+    const certGrid = document.getElementById("certifications-grid");
+    const certs = (Array.isArray(config.certifications) ? config.certifications : []).filter(
+      (c) => c && c.published === true
+    );
+    if (certWrap && certGrid && certs.length > 0) {
+      certWrap.hidden = false;
+      certGrid.textContent = "";
+      certs.forEach((cert) => {
+        const card = createEl("article", "edu-card");
+        card.appendChild(createEl("h4", "edu-degree", cert.title || ""));
+        card.appendChild(createEl("p", "edu-school", cert.issuer || ""));
+        if (isSafeExternalUrl(cert.verificationUrl)) {
+          const link = createEl("a", "btn btn-outline btn-xs", "Verify Certificate");
+          link.href = cert.verificationUrl.trim();
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          card.appendChild(link);
+        }
+        certGrid.appendChild(card);
+      });
+    }
+
+    const testSection = document.getElementById("testimonials");
+    const testGrid = document.getElementById("testimonials-grid");
+    const testimonials = (Array.isArray(config.testimonials) ? config.testimonials : []).filter(
+      (t) => t && t.published === true
+    );
+    if (testSection && testGrid && testimonials.length > 0) {
+      testSection.hidden = false;
+      testGrid.textContent = "";
+      testimonials.forEach((item) => {
+        const card = createEl("blockquote", "testimonial-card");
+        card.appendChild(createEl("p", "practice-desc", '"' + (item.recommendation || "") + '"'));
+        const footer = createEl("footer", "edu-meta");
+        footer.textContent = [item.personName, item.designation, item.company]
+          .filter(isNonEmptyString)
+          .join(" · ");
+        card.appendChild(footer);
+        testGrid.appendChild(card);
+      });
+    }
+  }
+
+  /* ========================================================================
+     12. Contact Form Validation, Formspree / Mailto & Copy Email
+     ======================================================================== */
+  function initContactInteractions() {
+    const copyBtn = document.getElementById("copy-email-btn");
+    const copyFeedback = document.getElementById("copy-email-feedback");
+    const contactCfg = config.contact || {};
+    const email = isNonEmptyString(contactCfg.email) ? contactCfg.email.trim() : "";
+
+    if (copyBtn && email) {
+      let timer = null;
+      copyBtn.addEventListener("click", async () => {
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          } catch (e) {
+            copied = false;
+          }
+        }
+        if (copyFeedback) {
+          copyFeedback.textContent = copied
+            ? "Copied " + email + " to clipboard."
+            : "Email address: " + email;
+        }
+        if (copied) {
+          copyBtn.textContent = "Copied";
+          if (timer) window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            copyBtn.textContent = "Copy Email";
+          }, 2200);
+        }
+      });
+    }
+
+    const form = document.getElementById("contact-form");
+    if (!form) return;
+
+    const nameInput = document.getElementById("contact-name");
+    const emailInput = document.getElementById("contact-email");
+    const typeSelect = document.getElementById("contact-inquiry-type");
+    const subjectInput = document.getElementById("contact-subject");
+    const messageInput = document.getElementById("contact-message");
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const statusBox = document.getElementById("form-status");
+
+    const fields = [
+      {
+        input: nameInput,
+        errorEl: document.getElementById("error-contact-name"),
+        validate: (v) => (!v ? "Please enter your full name." : v.length < 2 ? "Name is too short." : "")
+      },
+      {
+        input: emailInput,
+        errorEl: document.getElementById("error-contact-email"),
+        validate: (v) =>
+          !v
+            ? "Please enter your email address."
+            : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+              ? "Please enter a valid email address."
+              : ""
+      },
+      {
+        input: typeSelect,
+        errorEl: document.getElementById("error-contact-inquiry-type"),
+        validate: (v) => (!v ? "Please select an inquiry type." : "")
+      },
+      {
+        input: subjectInput,
+        errorEl: document.getElementById("error-contact-subject"),
+        validate: (v) => (!v ? "Please enter a subject." : v.length < 3 ? "Subject is too short." : "")
+      },
+      {
+        input: messageInput,
+        errorEl: document.getElementById("error-contact-message"),
+        validate: (v) =>
+          !v
+            ? "Please enter your message."
+            : v.length < 15
+              ? "Please provide at least 15 characters."
+              : ""
+      }
+    ];
+
+    function setError(field, msg) {
+      if (!field.input || !field.errorEl) return;
+      field.errorEl.textContent = msg;
+      field.input.classList.toggle("is-invalid", Boolean(msg));
+      if (msg) field.input.setAttribute("aria-invalid", "true");
+      else field.input.removeAttribute("aria-invalid");
+    }
+
+    function showStatus(type, msg) {
+      if (!statusBox) return;
+      statusBox.className = "form-status is-" + type;
+      statusBox.textContent = msg;
+      statusBox.hidden = false;
+    }
+
+    fields.forEach((field) => {
+      if (!field.input) return;
+      const evt = field.input.tagName === "SELECT" ? "change" : "input";
+      field.input.addEventListener(evt, () => {
+        if (field.input.classList.contains("is-invalid")) {
+          setError(field, field.validate(field.input.value.trim()));
+        }
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (statusBox) statusBox.hidden = true;
+
+      let firstInvalid = null;
+      let valid = true;
+
+      fields.forEach((field) => {
+        const err = field.validate((field.input ? field.input.value : "").trim());
+        setError(field, err);
+        if (err) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = field.input;
+        }
+      });
+
+      if (!valid) {
+        showStatus("error", "Please review and complete the highlighted fields.");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const endpoint = isSafeExternalUrl(contactCfg.formspreeEndpoint)
+        ? contactCfg.formspreeEndpoint.trim()
+        : "";
+
+      if (!endpoint) {
+        if (!email) {
+          showStatus(
+            "info",
+            "No form endpoint or direct email is configured yet in assets/js/config.js."
+          );
+          return;
+        }
+
+        const mailSubject =
+          "[" + typeSelect.value.trim() + "] " + subjectInput.value.trim();
+        const mailBody =
+          "Name: " +
+          nameInput.value.trim() +
+          "\nEmail: " +
+          emailInput.value.trim() +
+          "\nInquiry Type: " +
+          typeSelect.value.trim() +
+          "\n\nMessage:\n" +
+          messageInput.value.trim();
+
+        const mailtoUri =
+          "mailto:" +
+          email +
+          "?subject=" +
+          encodeURIComponent(mailSubject) +
+          "&body=" +
+          encodeURIComponent(mailBody);
+
+        showStatus(
+          "info",
+          "Opening your email client addressed to " +
+            email +
+            ". If it does not open automatically, use Copy Email or WhatsApp."
+        );
+        window.location.href = mailtoUri;
+        return;
+      }
+
+      const originalLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          form.reset();
+          fields.forEach((f) => setError(f, ""));
+          showStatus(
+            "success",
+            "Thank you. Your message has been sent and I will respond shortly."
+          );
+        } else {
+          showStatus(
+            "error",
+            "Unable to submit right now. Please reach out directly via Email or WhatsApp."
+          );
+        }
+      } catch (e) {
+        showStatus(
+          "error",
+          "Network error while sending. Please reach out directly via Email or WhatsApp."
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+    });
+  }
+
+  /* ========================================================================
+     13. Footer Year, Back-to-Top & Scroll Reveal
+     ======================================================================== */
+  function initFooterAndScrollEffects() {
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    const topBtn = document.getElementById("back-to-top");
+    if (topBtn) {
+      topBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
+
+    const targets = document.querySelectorAll("[data-reveal]");
+    if (targets.length === 0) return;
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      revealTargets.forEach((el) => el.classList.add("is-visible"));
+      targets.forEach((el) => el.classList.add("is-visible"));
       return;
     }
 
@@ -820,26 +1241,25 @@
           }
         });
       },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -30px 0px"
-      }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
-    revealTargets.forEach((el) => revealObserver.observe(el));
+    targets.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ========================================================================
-     Initialize
-     ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
+    initOptionalAnalytics();
     hydrateConfiguration();
     initThemeToggle();
     initNavigation();
-    initFaqAccordion();
+    initSkills();
     initProjects();
     initExperienceTimeline();
-    initDirectContactActions();
+    initLeadershipPractices();
+    initServices();
+    initGitHubRepos();
+    initEducationAndTestimonials();
+    initContactInteractions();
     initFooterAndScrollEffects();
   });
 })();

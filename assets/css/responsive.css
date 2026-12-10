@@ -1,14 +1,80 @@
 /* ==========================================================================
-   Responsive Layout Rules
-   Tested breakpoints: 320px, 375px, 425px, 768px, 1024px, 1440px, 1920px
+   Mobile-First Responsive Breakpoints
+   Verified widths: 320px, 375px, 390px, 768px, 1024px, 1440px, 1920px
    ========================================================================== */
 
-/* Desktop Navigation & Header CTA (992px+) */
-@media (min-width: 992px) {
+/* Small Tablets & Large Phones (>= 640px) */
+@media (min-width: 640px) {
+  .brand-role {
+    display: block;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .skills-grid,
+  .github-repos-grid,
+  .leadership-grid,
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-nav-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets (>= 768px) */
+@media (min-width: 768px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education-grid,
+  .certifications-grid,
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meta-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .fact-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .fact-row dd {
+    text-align: right;
+  }
+}
+
+/* Laptops & Desktops (>= 1024px) */
+@media (min-width: 1024px) {
   .primary-nav {
     display: block;
   }
 
+  .btn-header-resume,
   .btn-header-cta {
     display: inline-flex;
   }
@@ -17,192 +83,64 @@
   .mobile-nav-panel {
     display: none !important;
   }
-}
 
-/* Large Screens (1440px+) */
-@media (min-width: 1400px) {
-  .container {
-    max-width: 1240px;
-  }
-}
-
-/* Laptop / Small Desktop (<= 1199px) */
-@media (max-width: 1199.98px) {
-  .process-rail {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .service-detail-grid {
-    gap: 1rem 1.25rem;
-  }
-}
-
-/* Tablet Landscape & Below (<= 991.98px) */
-@media (max-width: 991.98px) {
   .hero-section {
-    padding: 2.75rem 0 3.25rem;
+    padding: 4.25rem 0 4.5rem;
   }
 
-  .hero-profile-card {
-    max-width: 360px;
-    margin-top: 0.75rem;
-  }
-
-  .overview-ledger {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    gap: 3rem;
   }
 
   .section-block {
-    padding: 3.5rem 0;
+    padding: 4.5rem 0;
   }
 
   .section-header-row {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    margin-bottom: 2rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: end;
+    margin-bottom: 2.75rem;
   }
 
-  .service-row {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  .two-col-split {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    align-items: start;
   }
 
-  .service-detail-grid {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+  .experience-layout {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
   }
 
-  .expertise-row {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+  .skills-grid,
+  .projects-grid,
+  .leadership-grid,
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .process-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .contact-layout {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
   }
 
   .footer-social-wrap {
-    align-items: flex-start;
+    align-items: flex-end;
   }
 }
 
-/* Mobile & Small Tablets (<= 767.98px) */
-@media (max-width: 767.98px) {
-  .principles-grid {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-  }
-
-  .contact-channel-card {
-    padding: 1.35rem;
-  }
-
-  .empty-state-panel {
-    padding: 1.5rem;
-  }
-
-  .error-page-card {
-    padding: 1.65rem;
-  }
-}
-
-/* Small Mobile Screens (<= 479.98px — 320px, 375px, 425px) */
-@media (max-width: 479.98px) {
-  :root {
-    --header-height: 68px;
-  }
-
-  .brand-role {
-    display: none;
-  }
-
-  .hero-section {
-    padding: 2.15rem 0 2.5rem;
-  }
-
-  .availability-pill {
-    font-size: 0.72rem;
-    padding: 0.34rem 0.62rem;
-    max-width: 100%;
-  }
-
-  .hero-title {
-    font-size: 1.78rem;
-  }
-
-  .hero-description {
-    font-size: 0.98rem;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .overview-ledger {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .section-block {
-    padding: 2.75rem 0;
-  }
-
-  .process-rail {
-    grid-template-columns: 1fr;
-  }
-
-  .meta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.15rem;
-  }
-
-  .meta-value {
-    text-align: left;
-  }
-
-  .experience-timeline {
-    padding-left: 1.25rem;
-    margin-left: 0.25rem;
-  }
-
-  .timeline-entry::before {
-    left: -1.68rem;
-  }
-
-  .experience-verified-summary {
-    padding: 1.25rem;
-  }
-
-  .contact-channel-card {
-    padding: 1.15rem;
-  }
-
-  .channel-card-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .channel-card-actions .btn {
-    width: 100%;
-  }
-
-  .faq-trigger {
-    font-size: 0.98rem;
-    padding: 1.05rem 0;
-  }
-
-  .case-modal-backdrop {
-    padding: 0.75rem;
-  }
-
-  .case-modal-header,
-  .case-modal-body {
-    padding: 1.1rem;
+/* Large Screens (>= 1440px) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1260px;
   }
 }

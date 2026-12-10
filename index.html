@@ -1,74 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mit Prajapati — Senior PHP &amp; Laravel Developer | Freelance Backend Consultant</title>
-  <meta name="description" content="Mit Prajapati is a Senior PHP &amp; Laravel Developer in Ahmedabad, India with 7 years of experience building reliable web applications, REST APIs, and MySQL solutions for international clients.">
-  <meta name="keywords" content="Freelance PHP Developer, Freelance Laravel Developer, Senior PHP Developer, Laravel Backend Developer, Remote PHP Developer, REST API Developer, PHP Developer India, Hire Laravel Developer">
+  <title>Mit Prajapati | Senior PHP &amp; Laravel Developer | Ahmedabad, India</title>
+  <meta name="description" content="Senior PHP and Laravel Developer with 7 years of experience in REST APIs, MySQL, backend development and eCommerce. Available for employment and freelance opportunities.">
+  <meta name="keywords" content="Senior PHP Developer Ahmedabad, Senior Laravel Developer Ahmedabad, Freelance Laravel Developer India, Remote PHP Developer, Laravel Backend Developer, PHP MySQL Developer, Laravel API Developer, PHP Technical Lead">
   <meta name="author" content="Mit Prajapati">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#142D3A">
+  <meta name="theme-color" content="#0F172A">
 
   <link rel="canonical" href="https://mittech.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/images/profile/mit-prajapati.webp" type="image/webp">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mit Prajapati — Senior PHP &amp; Laravel Developer">
-  <meta property="og:description" content="Reliable PHP, Laravel, REST API, and MySQL backend solutions. 7 years of experience, available for freelance projects and remote opportunities worldwide.">
+  <meta property="og:title" content="Mit Prajapati | Senior PHP &amp; Laravel Developer | Ahmedabad, India">
+  <meta property="og:description" content="Senior PHP and Laravel Developer with 7 years of experience in REST APIs, MySQL, backend development and eCommerce. Available for employment and freelance opportunities.">
   <meta property="og:url" content="https://mittech.github.io/">
   <meta property="og:site_name" content="Mit Prajapati Portfolio">
   <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://mittech.github.io/assets/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mit Prajapati — Senior PHP & Laravel Developer in Ahmedabad, India">
 
   <!-- Twitter Card Metadata -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Mit Prajapati — Senior PHP &amp; Laravel Developer">
-  <meta name="twitter:description" content="Freelance PHP &amp; Laravel Developer with 7 years of experience building maintainable web applications, REST APIs, and database-driven systems.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mit Prajapati | Senior PHP &amp; Laravel Developer">
+  <meta name="twitter:description" content="7 years building secure, scalable PHP, Laravel, REST API, MySQL, and eCommerce systems. Open to Senior/Lead roles and freelance projects.">
+  <meta name="twitter:image" content="https://mittech.github.io/assets/images/og-preview.png">
 
-  <!-- Typography: Manrope, Inter, JetBrains Mono -->
+  <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 Grid & Utilities -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-
-  <!-- Portfolio Design System -->
+  <!-- Design System Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 
-  <!-- Progressive Enhancement & Saved Theme Preference (Prevents FOUC) -->
+  <!-- Theme & Progressive Enhancement Boot Script (Prevents FOUC) -->
   <script>
     (function () {
       document.documentElement.classList.add("js-enabled");
       try {
         var savedTheme = localStorage.getItem("portfolio-theme");
-        if (savedTheme === "dark") {
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        } else {
           document.documentElement.setAttribute("data-theme", "dark");
-          document.documentElement.setAttribute("data-bs-theme", "dark");
         }
       } catch (e) {
-        // Ignore storage access errors in restricted environments
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
 
-  <!-- Structured Data: Person & ProfessionalService -->
+  <!-- Structured Data: Person & WebSite -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "WebSite",
+          "@id": "https://mittech.github.io/#website",
+          "url": "https://mittech.github.io/",
+          "name": "Mit Prajapati — Senior PHP & Laravel Developer",
+          "description": "Professional developer portfolio of Mit Prajapati, Senior PHP & Laravel Developer in Ahmedabad, India.",
+          "inLanguage": "en-US"
+        },
+        {
           "@type": "Person",
           "@id": "https://mittech.github.io/#person",
           "name": "Mit Prajapati",
           "jobTitle": "Senior PHP & Laravel Developer",
-          "description": "Senior PHP and Laravel Developer with 7+ years of professional experience building maintainable web applications across eCommerce, Healthcare, HRMS, and SaaS domains, RESTful APIs, payment integrations, and MySQL database solutions.",
+          "description": "Senior PHP and Laravel Developer with 7 years of professional experience in backend engineering, REST APIs, MySQL query optimization, and eCommerce platforms.",
           "url": "https://mittech.github.io/",
           "email": "mailto:mitprajapati01@gmail.com",
           "image": "https://mittech.github.io/assets/images/profile/mit-prajapati.jpg",
           "sameAs": [
+            "https://github.com/mittech",
             "https://www.linkedin.com/in/mit-prajapati-91b01110b"
           ],
           "alumniOf": {
@@ -88,63 +101,40 @@
             "Magento",
             "OpenCart",
             "WordPress",
-            "Object-Oriented Programming",
-            "MVC Architecture",
+            "MySQL",
             "REST APIs",
             "Shopify GraphQL API",
             "Payment Gateway Integration",
             "Twilio API",
-            "MySQL",
-            "SQL",
-            "Database Design",
-            "Firebase",
-            "HTML5",
-            "CSS3",
+            "Object-Oriented Programming",
+            "MVC Architecture",
             "JavaScript",
             "jQuery",
             "Vue.js",
             "Bootstrap",
+            "PHPUnit",
+            "Postman",
             "Git",
             "GitHub",
             "Composer",
-            "Postman",
             "Docker"
-          ]
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://mittech.github.io/#service",
-          "name": "Mit Prajapati — PHP & Laravel Freelance Consulting",
-          "url": "https://mittech.github.io/",
-          "provider": {
-            "@id": "https://mittech.github.io/#person"
-          },
-          "areaServed": "Worldwide",
-          "serviceType": [
-            "Custom PHP Development",
-            "Laravel Web Application Development",
-            "REST API Development",
-            "Third-Party API Integration",
-            "MySQL Database Solutions",
-            "Existing Application Maintenance",
-            "Bug Fixing and Troubleshooting",
-            "Application Performance Improvements",
-            "Backend Development",
-            "Website Functionality Enhancements"
           ]
         }
       ]
     }
   </script>
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header & Navigation -->
+  <!-- Sticky Navigation Header -->
   <header class="site-header" id="site-header">
     <div class="container">
       <div class="header-inner">
-        <a class="brand-lockup" href="#home" aria-label="Mit Prajapati — Home">
+        <a class="brand-lockup" href="#home">
           <span class="brand-mark" aria-hidden="true">MP</span>
           <span class="brand-text">
             <span class="brand-name" data-config="fullName">Mit Prajapati</span>
@@ -156,9 +146,10 @@
           <ul class="nav-list">
             <li><a class="nav-link active" href="#home">Home</a></li>
             <li><a class="nav-link" href="#about">About</a></li>
-            <li><a class="nav-link" href="#services">Services</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
             <li><a class="nav-link" href="#projects">Projects</a></li>
             <li><a class="nav-link" href="#experience">Experience</a></li>
+            <li><a class="nav-link" href="#services">Services</a></li>
             <li><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -168,7 +159,7 @@
             type="button"
             class="theme-toggle"
             id="theme-toggle"
-            aria-label="Switch to dark theme"
+            aria-label="Switch to light theme"
             aria-pressed="false"
             title="Toggle color theme"
           >
@@ -181,7 +172,16 @@
             </svg>
           </button>
 
-          <a class="btn btn-primary btn-header-cta" href="#contact">Let's Work Together</a>
+          <a
+            class="btn btn-outline btn-sm btn-header-resume"
+            id="nav-resume-btn"
+            href="assets/documents/Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+            download="Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+          >
+            Resume
+          </a>
+
+          <a class="btn btn-primary btn-sm btn-header-cta" href="#contact">Hire Me</a>
 
           <button
             type="button"
@@ -210,13 +210,22 @@
           <ul class="mobile-nav-list">
             <li><a class="mobile-nav-link" href="#home">Home</a></li>
             <li><a class="mobile-nav-link" href="#about">About</a></li>
-            <li><a class="mobile-nav-link" href="#services">Services</a></li>
+            <li><a class="mobile-nav-link" href="#skills">Skills</a></li>
             <li><a class="mobile-nav-link" href="#projects">Projects</a></li>
             <li><a class="mobile-nav-link" href="#experience">Experience</a></li>
+            <li><a class="mobile-nav-link" href="#services">Services</a></li>
             <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
           </ul>
-          <div class="mobile-nav-cta">
-            <a class="btn btn-primary w-100" href="#contact">Let's Work Together</a>
+          <div class="mobile-nav-actions">
+            <a class="btn btn-primary" href="#contact">Hire Me</a>
+            <a
+              class="btn btn-outline"
+              id="mobile-resume-btn"
+              href="assets/documents/Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+              download="Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+            >
+              Download Resume
+            </a>
           </div>
         </nav>
       </div>
@@ -224,151 +233,163 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- 1. Hero Section -->
     <section class="hero-section" id="home" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="row align-items-center g-4 g-lg-5">
-          <div class="col-lg-7">
+        <div class="hero-grid">
+          <div class="hero-content">
             <div class="availability-pill" id="availability-indicator">
               <span class="status-dot" aria-hidden="true"></span>
-              <span class="status-text" data-config="availabilityText">Available for freelance projects &amp; remote work</span>
+              <span data-config="availabilityText">Open to Full-Time, Remote &amp; Freelance Opportunities</span>
             </div>
 
-            <p class="hero-kicker">
-              <span data-config="fullName">Mit Prajapati</span>
-              <span class="kicker-sep" aria-hidden="true">/</span>
-              <span data-config="professionalTitle">Senior PHP &amp; Laravel Developer</span>
+            <h1 class="hero-title" id="hero-heading">Hi, I'm Mit Prajapati.</h1>
+            <p class="hero-role" data-config="professionalTitle">Senior PHP &amp; Laravel Developer</p>
+            <p class="hero-positioning">
+              Backend Engineer | API Integration Specialist
             </p>
-
-            <h1 class="hero-title" id="hero-heading">
-              Reliable PHP &amp; Laravel Solutions for Growing Businesses.
-            </h1>
 
             <p class="hero-description">
-              I help businesses build, maintain, and improve reliable web applications through PHP, Laravel, REST APIs, and database-driven solutions. With 7 years of professional development experience, I am available for freelance projects and remote opportunities worldwide.
+              With 7 years of professional software development experience, I specialize in building secure, scalable, and maintainable web applications using PHP, Laravel, MySQL, and modern backend technologies.
             </p>
+
+            <ul class="hero-highlights" aria-label="Core professional highlights">
+              <li>7 Years of Experience</li>
+              <li>PHP &amp; Laravel Specialist</li>
+              <li>Backend &amp; API Development</li>
+              <li>Remote Collaboration</li>
+            </ul>
 
             <div class="hero-actions">
               <a class="btn btn-primary btn-lg" href="#contact">
-                Discuss Your Project
+                Hire Me
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <a class="btn btn-secondary btn-lg" href="#projects">View My Work</a>
-              <a class="btn btn-outline btn-lg" id="hero-resume-btn" href="assets/documents/Mit-Prajapati-Senior-PHP-Laravel-Developer.pdf" download>
+              <a class="btn btn-secondary btn-lg" href="#projects">View Projects</a>
+              <a
+                class="btn btn-outline btn-lg"
+                id="hero-resume-btn"
+                href="assets/documents/Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+                download="Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+              >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span id="hero-resume-label">Download Resume (PDF)</span>
+                <span id="hero-resume-label">Download Resume</span>
               </a>
             </div>
 
-            <ul class="hero-engagement-list" aria-label="Engagement availability">
-              <li>Freelance Projects</li>
-              <li>Remote Opportunities</li>
-              <li>Long-Term Contracts</li>
-              <li>Part-Time Support</li>
-            </ul>
+            <div class="hero-social-strip" aria-label="Verified contact and developer profiles">
+              <a class="hero-social-link" id="hero-github-link" href="https://github.com/mittech" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a class="hero-social-link" id="hero-linkedin-link" href="https://www.linkedin.com/in/mit-prajapati-91b01110b" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="hero-social-link" id="hero-email-link" href="mailto:mitprajapati01@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email</span>
+              </a>
+              <a class="hero-social-link" id="hero-whatsapp-link" href="https://wa.me/918200956829" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
           </div>
 
-          <div class="col-lg-5">
-            <aside class="hero-profile-card" aria-label="Developer profile summary">
-              <div class="profile-frame">
+          <aside class="hero-profile-card" aria-label="Developer profile card">
+            <div class="profile-frame">
+              <picture>
+                <source id="profile-photo-webp" srcset="assets/images/profile/mit-prajapati.webp" type="image/webp">
                 <img
                   id="profile-photo"
                   src="assets/images/profile/mit-prajapati.jpg"
-                  alt="Mit Prajapati, Senior PHP and Laravel Developer based in Ahmedabad, India"
-                  width="480"
-                  height="480"
+                  alt="Mit Prajapati, Senior PHP and Laravel Developer in Ahmedabad, India"
+                  width="600"
+                  height="600"
+                  fetchpriority="high"
                   decoding="async"
                 >
+              </picture>
+            </div>
+            <dl class="profile-meta-list">
+              <div class="meta-row">
+                <dt>Base</dt>
+                <dd data-config="location">Ahmedabad, Gujarat, India</dd>
               </div>
-              <div class="profile-meta-strip">
-                <div class="meta-row">
-                  <span class="meta-label">Location</span>
-                  <span class="meta-value" data-config="location">Ahmedabad, Gujarat, India</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-label">Specialization</span>
-                  <span class="meta-value">PHP, Laravel, REST APIs, MySQL</span>
-                </div>
-                <div class="meta-row">
-                  <span class="meta-label">Experience</span>
-                  <span class="meta-value"><span data-config="yearsOfExperience">7</span> Years Professional</span>
-                </div>
+              <div class="meta-row">
+                <dt>Core Stack</dt>
+                <dd>PHP 8+ · Laravel · MySQL · REST APIs</dd>
               </div>
-            </aside>
-          </div>
+              <div class="meta-row">
+                <dt>Target Roles</dt>
+                <dd>Senior / Lead PHP &amp; Laravel · Remote</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Professional Overview Ledger -->
-    <section class="overview-band" id="overview" aria-label="Verified professional overview">
+    <!-- 2. About Me Section -->
+    <section class="section-block section-alt" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <dl class="overview-ledger">
-          <div class="overview-item">
-            <dt class="overview-label">Experience</dt>
-            <dd class="overview-value"><span data-config="yearsOfExperience">7</span> Years</dd>
-            <dd class="overview-note">Production PHP &amp; web delivery</dd>
-          </div>
-          <div class="overview-item">
-            <dt class="overview-label">Core Focus</dt>
-            <dd class="overview-value">PHP &amp; Laravel</dd>
-            <dd class="overview-note">MVC architecture &amp; clean OOP</dd>
-          </div>
-          <div class="overview-item">
-            <dt class="overview-label">Backend &amp; Data</dt>
-            <dd class="overview-value">APIs &amp; MySQL</dd>
-            <dd class="overview-note">REST endpoints &amp; schema design</dd>
-          </div>
-          <div class="overview-item">
-            <dt class="overview-label">Collaboration</dt>
-            <dd class="overview-value">Remote Worldwide</dd>
-            <dd class="overview-note">Freelance, contract &amp; part-time</dd>
-          </div>
-          <div class="overview-item">
-            <dt class="overview-label">Base</dt>
-            <dd class="overview-value">India (IST)</dd>
-            <dd class="overview-note">Ahmedabad, Gujarat · UTC+5:30</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section-block" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-5">
+        <div class="two-col-split">
+          <div class="split-left">
             <p class="section-eyebrow">01 / About Me</p>
             <h2 class="section-title" id="about-heading">
-              Practical backend engineering focused on stability, clarity, and long-term value.
+              Engineering dependable PHP backends built for scale and clarity.
             </h2>
-            <div class="about-summary-box">
-              <p class="about-summary-lead">Working With International Teams</p>
-              <p class="about-summary-copy">
-                Based in Ahmedabad, Gujarat, India, I partner directly with founders, product managers, agencies, and engineering leads across time zones.
-              </p>
-            </div>
+
+            <dl class="compact-facts-card" aria-label="Verified professional facts">
+              <div class="fact-row">
+                <dt>Location</dt>
+                <dd data-config="location">Ahmedabad, Gujarat, India</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Experience</dt>
+                <dd><span data-config="yearsOfExperience">7</span>+ Years Production Engineering</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Domains</dt>
+                <dd>eCommerce, Healthcare, HRMS &amp; SaaS</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Availability</dt>
+                <dd>Full-Time, Lead, Remote &amp; Freelance</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Languages</dt>
+                <dd data-config="languages">English (Professional), Hindi, Gujarati</dd>
+              </div>
+            </dl>
           </div>
-          <div class="col-lg-7">
+
+          <div class="split-right">
             <div class="editorial-copy">
               <p>
-                Over the past 7 years as a PHP and Laravel developer, I have focused on the engineering layer businesses rely on every day: backend business logic, REST APIs, third-party integrations, relational database structure, and ongoing application reliability.
+                Over 7 years across enterprise eCommerce, healthcare, HRMS, and SaaS teams, I have focused on turning operational business rules into clean, reliable backend software. My day-to-day work centers on PHP and Laravel architecture, relational MySQL schema design, high-volume data synchronization, and third-party API integrations including Shopify GraphQL, payment gateways, and Twilio.
               </p>
               <p>
-                My approach starts with understanding the business requirement behind every technical request. Before writing code, I clarify workflows, edge cases, data relationships, and deployment constraints so the final implementation fits how your team actually operates.
-              </p>
-              <p>
-                Whether building a new Laravel web application from the ground up or stepping into an existing codebase to resolve persistent bugs and slow queries, I prioritize maintainable, readable code that follows clean Object-Oriented and MVC conventions—making future updates predictable for both your business and any developer who touches the project next.
-              </p>
-              <p>
-                Clients work with me for straightforward communication, realistic estimation, and steady progress across freelance builds, long-term retainers, remote roles, and part-time technical support.
+                I approach engineering with equal care for correctness and maintainability—writing structured OOP code, protecting data integrity with transactions and validation, and optimizing slow SQL queries at the root cause. Comfortable working autonomously from initial scoping to production deployment or collaborating inside cross-functional product teams, I continuously refine my Laravel, testing, and system architecture practices to deliver software teams can trust long term.
               </p>
             </div>
           </div>
@@ -376,809 +397,369 @@
       </div>
     </section>
 
-    <!-- Freelance Services Section -->
-    <section class="section-block section-alt" id="services" aria-labelledby="services-heading">
+    <!-- 3. Technical Skills Section -->
+    <section class="section-block" id="skills" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="section-eyebrow">02 / Freelance Services</p>
-            <h2 class="section-title" id="services-heading">
-              Backend &amp; web development services structured around business outcomes.
+            <p class="section-eyebrow">02 / Technical Skills</p>
+            <h2 class="section-title" id="skills-heading">
+              Categorized technical expertise across the backend stack.
             </h2>
           </div>
           <p class="section-intro">
-            Each engagement is scoped clearly around what needs to be built, fixed, or improved—from new Laravel builds to stabilizing legacy PHP applications.
+            Verified competencies applied across production Laravel, Core PHP, eCommerce, database, and API projects—without arbitrary skill percentages.
           </p>
         </div>
 
-        <div class="services-ledger" role="list">
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">01</span>
-              <h3 class="service-name">Custom PHP Development</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Structured, Object-Oriented PHP modules, custom business logic, form processing, role-based workflows, and clean backend scripts tailored to your existing stack.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Rigid off-the-shelf tools that fail to match your internal operations or brittle procedural scripts that are hard to extend safely.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Software aligned directly with your operational workflow, easier long-term maintenance, and fewer workarounds for your team.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">02</span>
-              <h3 class="service-name">Laravel Web Application Development</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Full MVC architecture, Eloquent modeling, authentication and authorization, admin dashboards, validation layers, and structured Blade/frontend views.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Unstructured web prototypes, fragmented spreadsheets, or slow manual internal processes that need a reliable central web system.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>A maintainable, industry-standard codebase built on Laravel conventions so your product can evolve smoothly with your business.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">03</span>
-              <h3 class="service-name">REST API Development</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Clean RESTful endpoints, JSON resource formatting, request validation, token-based authentication, consistent error responses, and Postman-tested API collections.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Disconnected web, mobile, or partner interfaces that lack reliable data exchange or clear endpoint contracts.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Predictable, well-documented APIs that frontend teams, mobile apps, and external partners can integrate with confidence.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">04</span>
-              <h3 class="service-name">Third-Party API Integration</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Integration with payment gateways, CRM tools, shipping providers, messaging services, and webhook handlers with proper validation and logging.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Manual data re-entry between platforms, dropped webhook events, or silent synchronization failures with external vendors.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Automated data flow across business tools, fewer manual errors, and clear visibility when an external service returns an unexpected response.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">05</span>
-              <h3 class="service-name">MySQL Database Solutions</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Normalized relational schema design, Laravel migrations, indexing strategy, complex SQL reporting queries, and safe data migration scripts.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Data inconsistencies, duplicate records, poorly structured tables, or reporting queries that slow down as data grows.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Dependable data integrity, responsive reporting pages, and a database structure that supports future features without costly rewrites.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">06</span>
-              <h3 class="service-name">Existing Application Maintenance</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Ongoing support for live PHP and Laravel systems, Composer dependency updates, technical debt cleanup, and scheduled feature adjustments.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Applications left without a dedicated developer where minor changes feel risky or neglected updates accumulate.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Continuity and peace of mind knowing an experienced developer is keeping your production system dependable and up to date.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">07</span>
-              <h3 class="service-name">Bug Fixing and Troubleshooting</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Root-cause log analysis, reproduction of edge-case defects, backend and frontend debugging, and clean patches tested before release.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Recurring errors, broken checkout or form flows, unexpected validation issues, and regressions that disrupt daily users.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Faster restoration of critical workflows and permanent fixes that address underlying causes instead of hiding symptoms.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">08</span>
-              <h3 class="service-name">Application Performance Improvements</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Identifying N+1 query patterns, optimizing SQL joins and indexes, streamlining heavy controller logic, and reducing unnecessary payload weight.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Sluggish admin dashboards, pages timing out on larger datasets, and high database load during busy periods.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>More responsive user experiences, lower strain on database servers, and better reliability as traffic and records expand.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">09</span>
-              <h3 class="service-name">Backend Development</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Dedicated backend engineering alongside your UI/UX or frontend team: business rules, access control, reporting endpoints, and server-side validation.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Frontend teams blocked waiting on endpoints, or agencies needing reliable PHP/Laravel capacity without full-time hiring delays.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Smooth collaboration with your existing team, clean Git workflows, and dependable server-side delivery on schedule.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-row" role="listitem" data-reveal>
-            <div class="service-index-col">
-              <span class="service-num" aria-hidden="true">10</span>
-              <h3 class="service-name">Website Functionality Enhancements</h3>
-            </div>
-            <div class="service-detail-grid">
-              <div class="service-detail-col">
-                <h4 class="detail-heading">What It Includes</h4>
-                <p>Adding new modules, search and filtering improvements, export workflows, interactive JavaScript/jQuery/Bootstrap UI updates, and admin tools.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Problems Solved</h4>
-                <p>Outdated business websites or portals that need practical new capabilities without rebuilding everything from scratch.</p>
-              </div>
-              <div class="service-detail-col">
-                <h4 class="detail-heading">Business Benefits</h4>
-                <p>Targeted improvements that extend the useful life of your existing web platform while keeping costs controlled.</p>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="skills-grid" id="skills-grid"></div>
       </div>
     </section>
 
-    <!-- Technical Expertise Section -->
-    <section class="section-block" id="expertise" aria-labelledby="expertise-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <p class="section-eyebrow">03 / Technical Expertise</p>
-            <h2 class="section-title" id="expertise-heading">
-              Core technologies applied across production web projects.
-            </h2>
-          </div>
-          <p class="section-intro">
-            Focused, verified competencies used in daily client engineering—without inflated claims or arbitrary skill percentages.
-          </p>
-        </div>
-
-        <div class="expertise-matrix">
-          <div class="expertise-row" data-reveal>
-            <div class="expertise-category">
-              <h3 class="expertise-title">Backend &amp; APIs</h3>
-              <p class="expertise-summary">Server-side architecture, eCommerce platforms, and API integrations.</p>
-            </div>
-            <ul class="tech-tag-list" aria-label="Backend technologies">
-              <li class="tech-tag">PHP</li>
-              <li class="tech-tag">Laravel</li>
-              <li class="tech-tag">CodeIgniter</li>
-              <li class="tech-tag">Magento</li>
-              <li class="tech-tag">OpenCart</li>
-              <li class="tech-tag">WordPress</li>
-              <li class="tech-tag">Object-Oriented Programming</li>
-              <li class="tech-tag">MVC Architecture</li>
-              <li class="tech-tag">REST APIs</li>
-              <li class="tech-tag">Shopify GraphQL API</li>
-              <li class="tech-tag">Payment Gateway Integration</li>
-              <li class="tech-tag">Twilio API</li>
-            </ul>
-          </div>
-
-          <div class="expertise-row" data-reveal>
-            <div class="expertise-category">
-              <h3 class="expertise-title">Database</h3>
-              <p class="expertise-summary">Relational modeling, query authoring, and data integrity.</p>
-            </div>
-            <ul class="tech-tag-list" aria-label="Database technologies">
-              <li class="tech-tag">MySQL</li>
-              <li class="tech-tag">SQL</li>
-              <li class="tech-tag">Database Design</li>
-              <li class="tech-tag">Firebase</li>
-            </ul>
-          </div>
-
-          <div class="expertise-row" data-reveal>
-            <div class="expertise-category">
-              <h3 class="expertise-title">Frontend</h3>
-              <p class="expertise-summary">Semantic interfaces, responsive layouts, and interactive DOM behavior.</p>
-            </div>
-            <ul class="tech-tag-list" aria-label="Frontend technologies">
-              <li class="tech-tag">HTML5</li>
-              <li class="tech-tag">CSS3</li>
-              <li class="tech-tag">JavaScript</li>
-              <li class="tech-tag">jQuery</li>
-              <li class="tech-tag">Vue.js</li>
-              <li class="tech-tag">Bootstrap</li>
-            </ul>
-          </div>
-
-          <div class="expertise-row" data-reveal>
-            <div class="expertise-category">
-              <h3 class="expertise-title">Development Tools</h3>
-              <p class="expertise-summary">Version control, dependency management, containers, and API verification.</p>
-            </div>
-            <ul class="tech-tag-list" aria-label="Development tools">
-              <li class="tech-tag">Git</li>
-              <li class="tech-tag">GitHub</li>
-              <li class="tech-tag">Composer</li>
-              <li class="tech-tag">Postman</li>
-              <li class="tech-tag">Docker (Basic)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects & Case Studies Section -->
+    <!-- 4. Featured Projects Section -->
     <section class="section-block section-alt" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="section-eyebrow">04 / Featured Projects</p>
+            <p class="section-eyebrow">03 / Featured Projects</p>
             <h2 class="section-title" id="projects-heading">
-              Selected case studies &amp; technical implementations.
+              Production architectures &amp; open-source systems.
             </h2>
           </div>
           <p class="section-intro">
-            Structured to present business requirements, technical challenges, responsibilities, and verified outcomes—only published once verified details are finalized.
+            Anonymized enterprise implementations verified from my career history alongside documented open-source PHP &amp; Laravel repositories.
           </p>
         </div>
 
-        <!-- Draft Preview Indicator (Shown only when ?preview=drafts is active) -->
-        <div class="draft-banner" id="projects-draft-banner" hidden>
-          <strong>Draft Preview Mode:</strong> Showing placeholder case study templates from <code>assets/js/config.js</code>. Unfinished entries remain hidden in normal production view.
-        </div>
-
-        <!-- Category Filter Bar (Shown automatically when published projects exist) -->
         <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category" hidden></div>
+        <div class="projects-grid" id="projects-grid"></div>
 
-        <!-- Dynamic Projects Grid -->
-        <div class="row g-4" id="projects-grid"></div>
-
-        <!-- Honest Default Production State when no verified projects are published yet -->
-        <div class="empty-state-panel" id="projects-empty-state">
-          <div class="empty-state-content">
-            <span class="empty-state-badge">Case Studies In Preparation</span>
-            <h3 class="empty-state-title">Verified project case studies are currently being compiled.</h3>
-            <p class="empty-state-copy">
-              To keep every published detail accurate and respect client confidentiality, detailed project write-ups are published here only after verification. During an introductory discussion, I can walk you through relevant Laravel architecture, REST API patterns, and database approaches aligned with your project.
-            </p>
-            <div class="empty-state-actions">
-              <a class="btn btn-primary" href="#contact">Request Relevant Architecture Examples</a>
-            </div>
-          </div>
+        <div class="empty-state-panel" id="projects-empty-state" hidden>
+          <p class="empty-state-copy mb-0">No published projects match the selected filter.</p>
         </div>
       </div>
     </section>
 
-    <!-- Professional Experience Section -->
+    <!-- 5. Professional Experience Section -->
     <section class="section-block" id="experience" aria-labelledby="experience-heading">
       <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <p class="section-eyebrow">05 / Experience</p>
+        <div class="two-col-split experience-layout">
+          <div class="split-left">
+            <p class="section-eyebrow">04 / Experience</p>
             <h2 class="section-title" id="experience-heading">
-              7 years of steady PHP &amp; Laravel engineering.
+              7 years of reverse-chronological PHP &amp; Laravel progression.
             </h2>
             <p class="section-intro-side">
-              Hands-on progression across eCommerce, Healthcare, HRMS, and SaaS platforms—from core PHP builds to enterprise Laravel and Shopify integrations.
+              Verified employment history spanning junior implementation through senior Laravel architecture, catalog synchronization, and production API delivery.
             </p>
-            <div class="about-summary-box">
-              <p class="about-summary-lead">Education &amp; Languages</p>
-              <p class="about-summary-copy mb-2">
-                <strong>B.E. – Computer Engineering</strong><br>
-                SAL College of Engineering, Gujarat Technological University (GTU), Ahmedabad — CGPA 7.44
-              </p>
-              <p class="about-summary-copy">
-                <strong>Languages:</strong> English (Professional), Hindi, Gujarati
-              </p>
-            </div>
           </div>
 
-          <div class="col-lg-8">
-            <div class="draft-banner" id="experience-draft-banner" hidden>
-              <strong>Draft Preview Mode:</strong> Showing configurable experience timeline placeholders from <code>assets/js/config.js</code>.
-            </div>
-
-            <!-- Dynamic Timeline Container (Rendered when published entries exist) -->
-            <div class="experience-timeline" id="experience-timeline" hidden></div>
-
-            <!-- Verified Baseline Summary (Shown when timeline entries await verified employer details) -->
-            <div class="experience-verified-summary" id="experience-empty-state">
-              <div class="verified-summary-header">
-                <span class="verified-duration">7 Years Professional Experience</span>
-                <span class="verified-location">Ahmedabad, Gujarat, India</span>
-              </div>
-              <h3 class="verified-summary-title">Senior PHP &amp; Laravel Developer</h3>
-              <p class="verified-summary-copy">
-                My background spans 7 years of professional software development focused on PHP, Laravel, Object-Oriented Programming, MVC architecture, REST APIs, and MySQL database systems—alongside frontend integration using HTML5, CSS3, JavaScript, jQuery, and Bootstrap.
-              </p>
-              <ul class="verified-highlights">
-                <li>Designing and building custom web applications and backend modules in PHP and Laravel.</li>
-                <li>Developing and documenting RESTful APIs and integrating third-party vendor services.</li>
-                <li>Structuring MySQL schemas, writing SQL queries, and resolving application bottlenecks.</li>
-                <li>Maintaining production codebases, troubleshooting defects, and shipping incremental enhancements using Git and Composer.</li>
-              </ul>
-              <p class="verified-note">
-                Detailed company-by-company work history and references can be shared directly upon inquiry.
-              </p>
-            </div>
+          <div class="split-right">
+            <div class="experience-timeline" id="experience-timeline"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How I Work Section -->
-    <section class="section-block section-alt" id="process" aria-labelledby="process-heading">
+    <!-- 6. Technical Leadership & Engineering Practices -->
+    <section class="section-block section-alt" id="leadership" aria-labelledby="leadership-heading">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="section-eyebrow">06 / How I Work</p>
-            <h2 class="section-title" id="process-heading">
-              A clear, predictable freelance delivery workflow.
+            <p class="section-eyebrow">05 / Engineering Practices</p>
+            <h2 class="section-title" id="leadership-heading">
+              Technical leadership &amp; senior engineering standards.
             </h2>
           </div>
           <p class="section-intro">
-            Structured communication from initial conversation to post-launch support keeps scope, timelines, and code quality transparent.
+            Core technical ownership practices applied across requirement analysis, system design, cross-functional collaboration, and production stability.
           </p>
         </div>
 
-        <ol class="process-rail">
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">01</span>
-            <h3 class="step-title">Project Discussion</h3>
-            <p class="step-desc">We discuss your business goals, existing systems, timeline expectations, and collaboration style.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">02</span>
-            <h3 class="step-title">Requirement Analysis</h3>
-            <p class="step-desc">I review specifications, existing repositories, or pain points to identify technical constraints and dependencies.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">03</span>
-            <h3 class="step-title">Scope and Estimation</h3>
-            <p class="step-desc">You receive a practical breakdown of deliverables, milestones, and realistic effort estimates before work begins.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">04</span>
-            <h3 class="step-title">Development</h3>
-            <p class="step-desc">Features and fixes are built in clean, modular PHP/Laravel code with regular Git commits and clear status updates.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">05</span>
-            <h3 class="step-title">Testing &amp; QA</h3>
-            <p class="step-desc">Endpoints, edge cases, database queries, and user flows are verified carefully—including Postman checks for APIs.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">06</span>
-            <h3 class="step-title">Delivery</h3>
-            <p class="step-desc">Code is handed over cleanly via GitHub or deployed alongside clear notes on configuration and changes.</p>
-          </li>
-          <li class="process-step" data-reveal>
-            <span class="step-num" aria-hidden="true">07</span>
-            <h3 class="step-title">Ongoing Support</h3>
-            <p class="step-desc">Available after launch for maintenance, troubleshooting, performance tuning, and future feature iterations.</p>
-          </li>
-        </ol>
+        <div class="leadership-grid" id="leadership-grid"></div>
       </div>
     </section>
 
-    <!-- Why Work With Me Section -->
-    <section class="section-block" id="principles" aria-labelledby="principles-heading">
+    <!-- 7. Freelance Services Section (6 Consolidated Categories) -->
+    <section class="section-block" id="services" aria-labelledby="services-heading">
       <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <p class="section-eyebrow">07 / Working Principles</p>
-            <h2 class="section-title" id="principles-heading">
-              Why businesses and agencies choose to collaborate with me.
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">06 / Services</p>
+            <h2 class="section-title" id="services-heading">
+              Focused PHP &amp; Laravel consulting services.
             </h2>
-            <p class="section-intro-side">
-              Dependable freelance development is built on steady communication, clean engineering habits, and honest expectations—never hype.
+          </div>
+          <p class="section-intro">
+            Available for full-time remote roles, technical team leadership, contract engagements, and direct business projects.
+          </p>
+        </div>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. GitHub & Open Source Section -->
+    <section class="section-block section-alt" id="github" aria-labelledby="github-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">07 / Open Source</p>
+            <h2 class="section-title" id="github-heading">
+              GitHub repositories &amp; reference implementations.
+            </h2>
+          </div>
+          <div class="github-header-meta">
+            <p class="section-intro mb-2">
+              Public PHP and Laravel architecture samples hosted on GitHub.
             </p>
+            <a class="btn btn-outline btn-sm" id="github-profile-cta" href="https://github.com/mittech" target="_blank" rel="noopener noreferrer">
+              View @mittech on GitHub
+            </a>
           </div>
-          <div class="col-lg-8">
-            <dl class="principles-grid">
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Clear Communication</dt>
-                <dd class="principle-desc">Direct, timely updates in plain language so technical decisions and project progress are always easy to follow.</dd>
-              </div>
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Maintainable Code</dt>
-                <dd class="principle-desc">Consistent MVC structure, readable naming, and modular PHP/Laravel patterns that avoid unnecessary technical debt.</dd>
-              </div>
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Business-Focused Development</dt>
-                <dd class="principle-desc">Prioritizing features and fixes that directly support reliability, customer workflows, and operational efficiency.</dd>
-              </div>
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Transparent Project Discussions</dt>
-                <dd class="principle-desc">Honest feedback on trade-offs, technical risks, and realistic timelines—before commitments are made.</dd>
-              </div>
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Problem-Solving Approach</dt>
-                <dd class="principle-desc">Investigating root causes thoroughly rather than applying fragile patches that create new issues down the line.</dd>
-              </div>
-              <div class="principle-item" data-reveal>
-                <dt class="principle-title">Long-Term Collaboration</dt>
-                <dd class="principle-desc">Structured to support both focused milestone deliveries and ongoing multi-month retainers or remote roles.</dd>
-              </div>
-              <div class="principle-item principle-item-wide" data-reveal>
-                <dt class="principle-title">Responsible Development Practices</dt>
-                <dd class="principle-desc">Careful input validation, safe database handling, clean Git history, and respect for client confidentiality and production stability.</dd>
-              </div>
-            </dl>
+        </div>
+
+        <p class="github-status-note" id="github-status-note" role="status" aria-live="polite">
+          Loading latest repository metadata from GitHub...
+        </p>
+
+        <div class="github-repos-grid" id="github-repos-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. Education & Certifications Section -->
+    <section class="section-block" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">08 / Education</p>
+            <h2 class="section-title" id="education-heading">
+              Academic foundation in computer engineering.
+            </h2>
           </div>
+        </div>
+
+        <div class="education-grid" id="education-grid"></div>
+        <div class="certifications-wrap" id="certifications-wrap" hidden>
+          <h3 class="subsection-title">Verified Certifications</h3>
+          <div class="certifications-grid" id="certifications-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section-block section-alt" id="faq" aria-labelledby="faq-heading">
+    <!-- 10. Optional Testimonials Section (Hidden until real recommendations exist) -->
+    <section class="section-block section-alt" id="testimonials" aria-labelledby="testimonials-heading" hidden>
       <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <p class="section-eyebrow">08 / FAQ</p>
-            <h2 class="section-title" id="faq-heading">
-              Common questions from freelance clients &amp; teams.
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">09 / Recommendations</p>
+            <h2 class="section-title" id="testimonials-heading">
+              Colleague &amp; client feedback.
             </h2>
-            <p class="section-intro-side">
-              Quick answers on engagement types, existing Laravel codebases, API work, and how projects get started.
-            </p>
-          </div>
-
-          <div class="col-lg-8">
-            <div class="faq-accordion" id="faq-accordion">
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
-                    <span>What types of projects do you work on?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-                  <div class="faq-panel-inner">
-                    <p>I work on custom PHP and Laravel web applications, business portals, backend systems, REST APIs, third-party API integrations, MySQL database design and optimization, as well as ongoing maintenance, bug fixing, and feature enhancements for existing websites.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
-                    <span>Can you maintain an existing Laravel application?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
-                  <div class="faq-panel-inner">
-                    <p>Yes. Taking over, stabilizing, and extending existing Laravel or PHP applications is a core part of my work. I start by reviewing the repository, database schema, and current issue list so updates are introduced safely without disrupting live users.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
-                    <span>Are you available for long-term contracts?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
-                  <div class="faq-panel-inner">
-                    <p>Yes. Alongside fixed-scope freelance projects, I am available for long-term contracts, ongoing part-time retainers, and remote developer roles with startups, businesses, and software development agencies.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
-                    <span>Can you work with international clients?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
-                  <div class="faq-panel-inner">
-                    <p>Yes. I am based in Ahmedabad, Gujarat, India (IST, UTC+5:30) and work remotely with international clients across Europe, the Middle East, Asia-Pacific, and North America through structured async updates and scheduled overlap calls.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
-                    <span>Can you integrate third-party APIs?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
-                  <div class="faq-panel-inner">
-                    <p>Yes. I integrate RESTful third-party APIs, webhooks, payment services, and external business platforms into PHP and Laravel applications—including request/response validation, error logging, and thorough verification using Postman.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
-                    <span>How do you estimate project costs?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6">
-                  <div class="faq-panel-inner">
-                    <p>After reviewing your requirements or existing codebase, I break the work into clear technical tasks and provide either a milestone-based fixed estimate (for well-defined scopes) or a transparent hourly/monthly retainer structure (for evolving requirements or ongoing maintenance).</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="faq-item">
-                <h3 class="faq-question-heading">
-                  <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7" id="faq-btn-7">
-                    <span>How do we start working together?</span>
-                    <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </button>
-                </h3>
-                <div class="faq-panel" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7">
-                  <div class="faq-panel-inner">
-                    <p>Message me on WhatsApp or send an email via the contact section below with a short overview of your project, timeline, and goals. From there, we schedule an initial discussion to clarify technical requirements and agree on scope before starting development.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section-block" id="contact" aria-labelledby="contact-heading">
+    <!-- 11. Contact & Hire Me Section -->
+    <section class="section-block section-alt" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-5">
-            <p class="section-eyebrow">09 / Contact</p>
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">Contact &amp; Hire Me</p>
             <h2 class="section-title" id="contact-heading">
-              Have a Project in Mind? Let's Discuss It.
+              Let's discuss your role, team, or project.
             </h2>
-            <p class="contact-lead">
-              Share your project requirements, maintenance needs, or remote collaboration inquiry. Clear details help me give you a relevant, practical response.
-            </p>
+          </div>
+          <p class="section-intro">
+            Reach out via the contact form, email, or WhatsApp for Senior PHP/Laravel roles, technical leadership, remote contracts, or freelance builds.
+          </p>
+        </div>
 
-            <div class="contact-meta-card">
+        <div class="contact-layout">
+          <div class="contact-sidebar">
+            <div class="contact-card">
+              <h3 class="contact-card-heading">Direct Contact Channels</h3>
+
               <dl class="contact-details-list">
                 <div class="contact-detail-row">
-                  <dt>Developer</dt>
-                  <dd data-config="fullName">Mit Prajapati</dd>
+                  <dt>Location &amp; Timezone</dt>
+                  <dd><span data-config="location">Ahmedabad, Gujarat, India</span> · IST (UTC+5:30)</dd>
                 </div>
-                <div class="contact-detail-row">
-                  <dt>Role</dt>
-                  <dd data-config="professionalTitle">Senior PHP &amp; Laravel Developer</dd>
-                </div>
-                <div class="contact-detail-row">
-                  <dt>Location</dt>
-                  <dd data-config="location">Ahmedabad, Gujarat, India (IST)</dd>
-                </div>
-                <div class="contact-detail-row">
-                  <dt>Availability</dt>
-                  <dd>Freelance, Remote, Long-Term &amp; Part-Time</dd>
+                <div class="contact-detail-row" id="contact-email-row" hidden>
+                  <dt>Email</dt>
+                  <dd class="email-action-row">
+                    <a id="contact-email-link" href="#"></a>
+                    <button type="button" class="btn btn-outline btn-xs" id="copy-email-btn">Copy Email</button>
+                  </dd>
                 </div>
                 <div class="contact-detail-row" id="contact-whatsapp-row" hidden>
                   <dt>WhatsApp</dt>
                   <dd><a id="contact-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"></a></dd>
                 </div>
-                <div class="contact-detail-row" id="contact-email-row" hidden>
-                  <dt>Direct Email</dt>
-                  <dd><a id="contact-email-link" href="#"></a></dd>
-                </div>
               </dl>
 
-              <div class="contact-links-block" id="contact-links-block" hidden>
-                <p class="contact-links-label">Verified Profiles</p>
-                <ul class="social-links-list" id="contact-social-list">
+              <p class="copy-feedback" id="copy-email-feedback" role="status" aria-live="polite"></p>
+
+              <div class="contact-cta-group">
+                <a class="btn btn-primary" id="contact-whatsapp-cta" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                  Message on WhatsApp
+                </a>
+                <a class="btn btn-secondary" id="contact-email-cta" href="#" hidden>
+                  Send Direct Email
+                </a>
+                <a
+                  class="btn btn-outline"
+                  id="contact-resume-btn"
+                  href="assets/documents/Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+                  download="Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf"
+                >
+                  Download Resume (PDF)
+                </a>
+              </div>
+
+              <div class="contact-profiles" id="contact-links-block" hidden>
+                <p class="contact-profiles-label">Verified Profiles</p>
+                <ul class="social-links-list">
                   <li id="link-linkedin-item" hidden>
-                    <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer">
-                      <span>LinkedIn</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                      </svg>
-                    </a>
+                    <a id="link-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                   </li>
                   <li id="link-github-item" hidden>
-                    <a id="link-github" href="#" target="_blank" rel="noopener noreferrer">
-                      <span>GitHub</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                      </svg>
-                    </a>
+                    <a id="link-github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
                   </li>
                   <li id="link-hubstaff-item" hidden>
-                    <a id="link-hubstaff" href="#" target="_blank" rel="noopener noreferrer">
-                      <span>Hubstaff Talent</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                      </svg>
-                    </a>
+                    <a id="link-hubstaff" href="#" target="_blank" rel="noopener noreferrer">Hubstaff Talent</a>
                   </li>
                 </ul>
               </div>
-
-              <p class="contact-config-hint" id="contact-links-empty-note">
-                Direct contact details will appear here once configured in <code>assets/js/config.js</code>.
-              </p>
             </div>
           </div>
 
-          <div class="col-lg-7">
-            <div class="direct-contact-panel">
-              <div class="contact-channel-card" id="channel-whatsapp-card" hidden>
-                <div class="channel-card-top">
-                  <span class="channel-eyebrow">Direct Messaging</span>
-                  <h3 class="channel-title">Connect on WhatsApp</h3>
-                  <p class="channel-desc">
-                    Best for quick project discussions, availability checks, and coordinating a discovery call across time zones.
-                  </p>
-                </div>
-                <div class="channel-card-actions">
-                  <a
-                    class="btn btn-primary btn-lg"
-                    id="channel-whatsapp-btn"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
+          <div class="contact-form-card">
+            <h3 class="contact-card-heading">Send a Message</h3>
+            <p class="contact-form-subtitle" id="contact-form-mode-note">
+              Validated inquiries open your email client addressed directly to <code>mitprajapati01@gmail.com</code>, or reach out instantly via WhatsApp.
+            </p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="contact-name">
+                    Full Name <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-describedby="error-contact-name"
+                    placeholder="Your full name"
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                    </svg>
-                    <span>Message on WhatsApp</span>
-                  </a>
-                  <span class="channel-value-mono" id="channel-whatsapp-number"></span>
+                  <p class="field-error" id="error-contact-name" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="contact-email">
+                    Email Address <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="error-contact-email"
+                    placeholder="you@company.com"
+                  >
+                  <p class="field-error" id="error-contact-email" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="contact-inquiry-type">
+                    Inquiry Type <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="form-select"
+                    id="contact-inquiry-type"
+                    name="inquiry_type"
+                    required
+                    aria-describedby="error-contact-inquiry-type"
+                  >
+                    <option value="">Select inquiry type</option>
+                    <option value="Full-Time Job Opportunity">Full-Time Job Opportunity</option>
+                    <option value="Remote Opportunity">Remote Opportunity</option>
+                    <option value="Freelance Project">Freelance Project</option>
+                    <option value="Contract Opportunity">Contract Opportunity</option>
+                    <option value="Technical Consultation">Technical Consultation</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="field-error" id="error-contact-inquiry-type" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="contact-subject">
+                    Subject <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contact-subject"
+                    name="subject"
+                    required
+                    aria-describedby="error-contact-subject"
+                    placeholder="Role, project, or consultation topic"
+                  >
+                  <p class="field-error" id="error-contact-subject" role="alert"></p>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="form-label" for="contact-message">
+                    Message <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    class="form-control"
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    required
+                    aria-describedby="error-contact-message"
+                    placeholder="Share role details, tech stack, timeline, or project goals."
+                  ></textarea>
+                  <p class="field-error" id="error-contact-message" role="alert"></p>
                 </div>
               </div>
 
-              <div class="contact-channel-card" id="channel-email-card" hidden>
-                <div class="channel-card-top">
-                  <span class="channel-eyebrow">Email Inquiry</span>
-                  <h3 class="channel-title">Send an Email</h3>
-                  <p class="channel-desc">
-                    Best for detailed project specifications, existing codebase summaries, or formal contract &amp; remote role inquiries.
-                  </p>
-                </div>
-                <div class="channel-card-actions">
-                  <a class="btn btn-secondary btn-lg" id="channel-email-btn" href="#">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                      <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <span>Email Directly</span>
-                  </a>
-                  <button type="button" class="btn btn-outline btn-lg copy-email-btn" id="copy-email-btn">
-                    Copy Email Address
-                  </button>
-                  <span class="channel-value-mono" id="channel-email-address"></span>
-                </div>
-                <p class="copy-feedback" id="copy-email-feedback" role="status" aria-live="polite"></p>
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="contact-gotcha">Leave this field empty</label>
+                <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
               </div>
 
-              <div class="inquiry-checklist">
-                <p class="inquiry-checklist-title">Helpful details to include when reaching out</p>
-                <ul>
-                  <li>Brief summary of what you are building, fixing, or maintaining (PHP, Laravel, REST API, or MySQL).</li>
-                  <li>Your preferred engagement model (fixed-scope project, long-term contract, or part-time support).</li>
-                  <li>Target timeline and any relevant documentation or repository overview.</li>
-                </ul>
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="contact-submit-btn">
+                  Continue via Email
+                </button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Case Study Detail Modal (Opened when inspecting a published project) -->
+  <!-- Accessible Case Study Detail Modal -->
   <div class="case-modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" hidden>
     <div class="case-modal-dialog">
       <div class="case-modal-header">
         <div>
           <span class="case-modal-category" id="case-modal-category"></span>
           <h3 class="case-modal-title" id="case-modal-title"></h3>
+          <p class="case-modal-meta" id="case-modal-meta"></p>
         </div>
         <button type="button" class="case-modal-close" id="case-modal-close" aria-label="Close case study details">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -1197,7 +778,7 @@
       <div class="footer-top">
         <div class="footer-identity">
           <p class="footer-name" data-config="fullName">Mit Prajapati</p>
-          <p class="footer-role" data-config="professionalTitle">Senior PHP &amp; Laravel Developer</p>
+          <p class="footer-role" data-config="positioningLine">Senior PHP &amp; Laravel Developer | Backend Engineer | API Integration Specialist</p>
           <p class="footer-location" data-config="location">Ahmedabad, Gujarat, India</p>
         </div>
 
@@ -1205,21 +786,20 @@
           <ul class="footer-nav-list">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
 
         <div class="footer-social-wrap">
           <ul class="footer-social-list" id="footer-social-list" hidden>
-            <li id="footer-whatsapp-item" hidden><a id="footer-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li id="footer-email-item" hidden><a id="footer-email" href="#">Email</a></li>
-            <li id="footer-linkedin-item" hidden><a id="footer-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li id="footer-github-item" hidden><a id="footer-github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li id="footer-hubstaff-item" hidden><a id="footer-hubstaff" href="#" target="_blank" rel="noopener noreferrer">Hubstaff Talent</a></li>
+            <li id="footer-linkedin-item" hidden><a id="footer-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li id="footer-email-item" hidden><a id="footer-email" href="#">Email</a></li>
+            <li id="footer-whatsapp-item" hidden><a id="footer-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
           <a class="back-to-top-btn" id="back-to-top" href="#home" aria-label="Back to top">
             <span>Back to top</span>
@@ -1235,14 +815,10 @@
           &copy; <span id="current-year">2026</span> <span data-config="fullName">Mit Prajapati</span>. All rights reserved.
         </p>
         <p class="footer-availability-note">
-          Available for freelance projects, remote roles, and long-term contracts.
+          Open to Full-Time, Remote &amp; Freelance Opportunities.
         </p>
       </div>
     </div>
   </footer>
-
-  <!-- Configuration & Interactive Logic -->
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
 </body>
 </html>

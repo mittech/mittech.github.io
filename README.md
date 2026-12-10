@@ -1,26 +1,25 @@
 # Mit Prajapati — Senior PHP & Laravel Developer Portfolio
 
-A static, GitHub Pages-ready freelance developer portfolio built for **Mit Prajapati** (`https://mittech.github.io`), designed to attract international freelance clients, startups, agencies, and remote employers.
+A static, GitHub Pages-ready developer portfolio for **Mit Prajapati** (`https://mittech.github.io/`), positioned for Senior PHP/Laravel roles, Technical Lead opportunities, remote positions, and freelance/consulting engagements.
 
 ---
 
 ## 1. Project Overview
 
-- **Owner:** Mit Prajapati — Senior PHP & Laravel Developer (7 years of experience)
-- **Location:** Ahmedabad, Gujarat, India (IST / UTC+5:30)
-- **Primary Goal:** Generate genuine freelance project inquiries and remote engineering opportunities with transparent, verifiable information.
-- **Hosting:** Static architecture compatible with GitHub Pages (`index.html` at repository root, zero backend runtime, zero build pipeline).
+- **Developer:** Mit Prajapati — Senior PHP & Laravel Developer | Backend Engineer | API Integration Specialist
+- **Experience:** 7 years across enterprise eCommerce, Healthcare, HRMS, and SaaS platforms
+- **Location:** Ahmedabad, Gujarat, India (`IST / UTC+5:30`)
+- **Architecture:** Zero-dependency static HTML5, CSS3, and modular Vanilla JavaScript with centralized configuration in `assets/js/config.js`
 
 ---
 
 ## 2. Technology Stack
 
-- **HTML5:** Semantic landmarks, accessible forms, ARIA attributes, Schema.org JSON-LD.
-- **CSS3:** Custom design-system tokens (`style.css`), responsive breakpoints (`responsive.css`), optional dark mode, reduced-motion support.
-- **Bootstrap 5 (CSS via CDN):** 12-column responsive grid and form layout primitives.
-- **Vanilla JavaScript:** Configuration hydration (`config.js`), mobile menu, scroll spy, FAQ accordion, project case-study modal & filter, Formspree contact handling (`main.js`).
-- **Typography:** Manrope (headings), Inter (body), JetBrains Mono (technical labels) via Google Fonts.
-- **Vector Graphics:** Custom inline SVG icons and `favicon.svg`.
+- **HTML5:** Semantic landmarks, `<picture>` WebP/JPEG fallback, Schema.org `Person` & `WebSite` JSON-LD
+- **CSS3:** Custom Slate/Teal design system (`#0F172A`, `#1E293B`, `#14B8A6`, `#38BDF8`), responsive mobile-first grid, dark/light theme persistence, printable stylesheet (`@media print`)
+- **Vanilla JavaScript:** Centralized data hydration, category filtering, accessible case-study modal, live GitHub public repo sync with static fallback, form validation with Formspree / `mailto:` dispatch, and clipboard email copy
+- **Typography:** `Inter` and `JetBrains Mono` via Google Fonts
+- **Assets:** Optimized WebP/JPEG portrait, custom SVG icons, generated Open Graph social preview (`assets/images/og-preview.png`)
 
 ---
 
@@ -38,169 +37,116 @@ A static, GitHub Pages-ready freelance developer portfolio built for **Mit Praja
 │   │   ├── config.js
 │   │   └── main.js
 │   ├── images/
+│   │   ├── og-preview.png
 │   │   ├── profile/
+│   │   │   ├── mit-prajapati.webp
+│   │   │   ├── mit-prajapati.jpg
 │   │   │   └── profile-placeholder.svg
 │   │   ├── projects/
 │   │   │   └── project-placeholder.svg
 │   │   └── icons/
 │   │       └── .gitkeep
 │   └── documents/
-│       └── .gitkeep
+│       ├── .gitkeep
+│       └── Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf
 ├── favicon.svg
 ├── robots.txt
 ├── sitemap.xml
 ├── .nojekyll
 ├── .gitignore
+├── CHANGELOG.md
+├── TODO.md
 └── README.md
 ```
 
 ---
 
-## 4. Local Setup Instructions
+## 4. Local Development Instructions
 
-Because this project has zero build steps or server dependencies, you only need a static HTTP server for local preview (recommended over `file://` so root-relative paths on `404.html` and URL query parameters work accurately):
+Start any static HTTP server from the repository root (avoid opening via `file://` so root-relative `404.html` paths and `fetch()` calls work reliably):
 
 ```bash
-git clone https://github.com/mittech/mittech.github.io.git
-cd mittech.github.io
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` in your browser.
-
-If you have PHP installed locally, you can alternatively run:
+Or with PHP:
 
 ```bash
 php -S localhost:8000
 ```
 
----
-
-## 5. Live Server Instructions (VS Code)
-
-1. Open the repository folder in Visual Studio Code.
-2. Install or open the **Live Server** extension (`ritwickdey.LiveServer`).
-3. Right-click `index.html` and select **Open with Live Server**.
-4. Your browser will open `http://127.0.0.1:5500/index.html` with automatic reload on file changes.
+Then visit `http://localhost:8000/`. You can also use the **Live Server** extension in VS Code by right-clicking `index.html` and choosing **Open with Live Server**.
 
 ---
 
-## 6. Personal Information Customization
+## 5. Configuration Instructions
 
-Open `assets/js/config.js` and update the `profile`, `availability`, and `contact` objects:
+Almost every section—profile metadata, skills, projects, employment history, leadership practices, services, GitHub fallback repositories, education, certifications, testimonials, and contact details—is driven from `assets/js/config.js` (`window.PORTFOLIO_CONFIG`).
 
-- **Profile details:** `fullName`, `professionalTitle`, `yearsOfExperience`, `location`, `timezone`.
-- **Profile photograph:** Place a real headshot inside `assets/images/profile/` (recommended `480x560` or `6:7` portrait ratio, compressed JPG/WebP) and set `profile.photoPath` (e.g., `"assets/images/profile/mit-prajapati.jpg"`). Leave it `""` to keep the SVG placeholder.
-- **Availability:** Toggle `availability.isAvailable` and customize `availability.statusText`.
-- **Verified Contact Links:** Fill in `contact.email`, `contact.linkedinUrl`, `contact.githubUrl`, and `contact.hubstaffTalentUrl`. Empty values are automatically hidden in both the Contact section and Footer.
-- **SEO Consistency:** Also keep primary text in `index.html` synchronized with `config.js` so search engines index the latest copy without relying on JavaScript.
+> **Security Rule:** Never store SMTP passwords, GitHub personal access tokens, or private API keys inside `assets/js/config.js`.
 
-> **Security Reminder:** Never put API secrets, tokens, or passwords in `assets/js/config.js`.
+---
+
+## 6. How to Update Personal Information
+
+Edit the `profile`, `availability`, and `contact` blocks in `assets/js/config.js`:
+
+- Update `fullName`, `professionalTitle`, `positioningLine`, `yearsOfExperience`, `location`, and `languages`.
+- Update `contact.email`, `contact.whatsappNumber`, `contact.whatsappUrl`, `contact.linkedinUrl`, `contact.githubUrl`, and `contact.hubstaffTalentUrl`. Empty string values (`""`) hide the corresponding link automatically.
+- Keep headline/meta text in `index.html` aligned so search crawlers see up-to-date metadata without JavaScript.
 
 ---
 
 ## 7. How to Add Projects
 
-1. Place verified project screenshots inside `assets/images/projects/` (recommended `16:10` ratio, e.g., `800x500` WebP/PNG).
-2. Open `assets/js/config.js` and locate the `projects` array.
-3. Replace one of the draft template objects (or add a new object) with verified details:
-   - `title`, `category`, `screenshot`, `screenshotAlt`
-   - `businessRequirements`, `technicalChallenges`
-   - `responsibilities` (array of strings)
-   - `implementedSolutions`
-   - `techStack` (array of strings)
-   - `verifiedOutcomes`
-   - `liveUrl`, `githubUrl` (leave `""` if private)
-4. Change `published: false` to `published: true` and `isPlaceholder: false`.
-5. **Local Draft Preview:** Append `?preview=drafts` to your local URL (for example `http://localhost:8000/?preview=drafts`) to inspect unpublished templates before flipping `published: true`.
+1. Open `assets/js/config.js` and add a new object inside the `projects` array.
+2. Fill in the supported fields:
+   - `id`, `published` (`true` to display, `false` to hide), `title`, `category`, `industry`, `confidentialityStatus`
+   - `overview`, `businessRequirements`, `role`, `responsibilities` (array), `techStack` (array), `keyFeatures` (array)
+   - `technicalChallenges`, `solutionsImplemented`, `databaseAndApiArchitecture`, `verifiedAchievements`
+   - `screenshot` (optional path in `assets/images/projects/`), `screenshotAlt`, `liveUrl`, `githubUrl`
+3. Keep `published: false` while drafting so incomplete entries never appear on the live website.
 
 ---
 
 ## 8. How to Update Professional Experience
 
-1. Open `assets/js/config.js` and locate the `experience` array.
-2. Fill in verified employer details (`companyName`, `jobTitle`, `employmentDuration`, `location`, `responsibilities`, `technologies`, `verifiedAchievements`).
-3. Set `published: true` on each verified role.
-4. Until at least one entry has `published: true`, the site displays a verified 7-year summary block without inventing employer names or dates.
+1. Open `assets/js/config.js` and edit the `experience` array in reverse chronological order (newest role first).
+2. Each entry supports `companyName`, `jobTitle`, `employmentDuration`, `location`, `responsibilities`, `projectContributions`, `verifiedAchievements`, `technologies`, and `published`.
 
 ---
 
-## 9. How to Add a Resume
+## 9. How to Replace the Resume
 
-1. Export your verified resume as a PDF (e.g., `Mit-Prajapati-Senior-PHP-Laravel-Developer.pdf`).
-2. Save it inside `assets/documents/`.
-3. Set `resume.path` in `assets/js/config.js`:
-   ```js
-   resume: {
-     path: "assets/documents/Mit-Prajapati-Senior-PHP-Laravel-Developer.pdf",
-     buttonLabel: "Download Resume (PDF)"
-   }
-   ```
-4. The **Download Resume (PDF)** button in the hero section will automatically appear once `resume.path` is non-empty.
+1. Export your updated PDF resume named `Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf`.
+2. Replace the file at `assets/documents/Mit_Prajapati_Senior_PHP_Laravel_Developer.pdf`.
+3. Update `resume.path` and `resume.filename` in `assets/js/config.js` (and the static `href` fallback in `index.html`) if you change the filename.
 
 ---
 
-## 10. How to Configure Contact Channels (WhatsApp & Email)
+## 10. Contact Form Configuration
 
-1. Open `assets/js/config.js` and edit the `contact` object:
-   ```js
-   contact: {
-     email: "mitprajapati01@gmail.com",
-     whatsappNumber: "+91 8200956829",
-     whatsappUrl: "https://wa.me/918200956829?text=Hi%20Mit%2C%20I%20would%20like%20to%20discuss%20a%20PHP%20%2F%20Laravel%20project.",
-     linkedinUrl: "https://www.linkedin.com/in/mit-prajapati-91b01110b",
-     githubUrl: "",
-     hubstaffTalentUrl: ""
-   }
-   ```
-2. Configured channels appear automatically in both the Contact section (with one-click WhatsApp, `mailto:` email, and Copy Email actions) and the Footer.
-3. Leave any unused field as `""` to hide that channel automatically.
+- **Default Mode (No External Service Required):** When `contact.formspreeEndpoint` in `assets/js/config.js` is empty (`""`), submitting the validated form constructs a pre-filled `mailto:` email addressed to `contact.email` without showing any false delivery message. Visitors can also use **WhatsApp**, **Copy Email**, **LinkedIn**, or **GitHub** directly.
+- **Optional Formspree Mode:** Create a free form at [formspree.io](https://formspree.io/) and paste your public form URL (`https://formspree.io/f/xxxxxxxx`) into `contact.formspreeEndpoint`. The form automatically switches to `fetch` `POST` submission with loading and status feedback.
 
 ---
 
-## 11. GitHub Pages Deployment Instructions
+## 11. SEO Configuration
 
-1. Review all changes locally (`git status`, `git diff`) and verify contact links, resume file, and `config.js` values.
-2. Commit and push to the `main` branch of `mittech/mittech.github.io`:
+- Primary metadata (`<title>`, `<meta name="description">`, canonical URL, Open Graph tags pointing to `assets/images/og-preview.png`, Twitter Card tags, and `Person` + `WebSite` JSON-LD) is defined in `index.html` for `https://mittech.github.io/`.
+- `robots.txt` and `sitemap.xml` sit at the repository root. Update `<lastmod>` in `sitemap.xml` after major updates.
+- Optional `seo.googleSearchConsoleVerification` and `seo.googleAnalyticsId` (`G-...`) can be set in `assets/js/config.js` when needed.
+
+---
+
+## 12. GitHub Pages Deployment Instructions
+
+1. Review changes locally and run `git status` / `git diff`.
+2. Commit and push to `main`:
    ```bash
-   git add .
-   git commit -m "Build freelance developer portfolio"
+   git add -A
+   git commit -m "Upgrade developer portfolio"
    git push origin main
    ```
-3. In GitHub repository **Settings → Pages**:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` / `/ (root)`
-4. Wait for the GitHub Pages build to finish and verify `https://mittech.github.io/` and `https://mittech.github.io/non-existent-route` (custom `404.html`).
-
----
-
-## 12. SEO Configuration Instructions
-
-- **Canonical & URLs:** `index.html`, `robots.txt`, `sitemap.xml`, and JSON-LD structured data use `https://mittech.github.io/`. If you connect a custom domain later, update all four places and add a `CNAME` file at the repository root.
-- **Metadata:** Update `<title>`, `<meta name="description">`, Open Graph tags, and JSON-LD inside `index.html` whenever your positioning changes.
-- **Sitemap:** Update `<lastmod>` in `sitemap.xml` when publishing major content updates (such as new case studies).
-
----
-
-## 13. Testing Checklist
-
-Before pushing updates to production, check:
-
-- [ ] No console errors or failed network requests in Browser DevTools.
-- [ ] Responsive layout verified at `320px`, `375px`, `425px`, `768px`, `1024px`, `1440px`, and `1920px` with zero horizontal overflow.
-- [ ] Mobile navigation opens, closes on Escape/link click, and updates `aria-expanded`.
-- [ ] FAQ accordion toggles via click and keyboard (`Enter`, `Space`, `ArrowUp`, `ArrowDown`).
-- [ ] Dark/light theme toggle persists across page reloads.
-- [ ] Contact form client-side validation catches missing/invalid fields and sends correctly once Formspree is configured.
-- [ ] Resume download button works only when a valid PDF file exists in `assets/documents/`.
-- [ ] Custom `404.html` renders cleanly when navigating to an unknown route.
-- [ ] Run Google Lighthouse on the deployed URL (`https://mittech.github.io/`) for Performance, Accessibility, Best Practices, and SEO.
-
----
-
-## 14. Maintenance Instructions
-
-- Keep case studies (`config.js`) current as new freelance projects launch.
-- Update `<lastmod>` in `sitemap.xml` after major edits.
-- Periodically test your Formspree form and verify external profile URLs (`LinkedIn`, `GitHub`, `Hubstaff Talent`) remain active.
-- Ensure any newly added images are properly compressed and include descriptive `alt` attributes.
+3. In GitHub **Settings → Pages**, verify **Source** is **Deploy from a branch** (`main` / `/ (root)`).
+4. Verify live deployment at `https://mittech.github.io/` and custom 404 handling at `https://mittech.github.io/not-found`.
