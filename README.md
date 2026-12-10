@@ -140,18 +140,21 @@ Open `assets/js/config.js` and update the `profile`, `availability`, and `contac
 
 ---
 
-## 10. How to Configure the Contact Form
+## 10. How to Configure Contact Channels (WhatsApp & Email)
 
-1. Sign in to [Formspree](https://formspree.io/) and create a free form targeting your verified email address.
-2. Copy your Formspree endpoint URL (e.g., `https://formspree.io/f/xabcdefg`).
-3. Paste it into `assets/js/config.js`:
+1. Open `assets/js/config.js` and edit the `contact` object:
    ```js
    contact: {
-     formspreeEndpoint: "https://formspree.io/f/xabcdefg"
+     email: "mitprajapati01@gmail.com",
+     whatsappNumber: "+91 8200956829",
+     whatsappUrl: "https://wa.me/918200956829?text=Hi%20Mit%2C%20I%20would%20like%20to%20discuss%20a%20PHP%20%2F%20Laravel%20project.",
+     linkedinUrl: "https://www.linkedin.com/in/mit-prajapati-91b01110b",
+     githubUrl: "",
+     hubstaffTalentUrl: ""
    }
    ```
-4. Once configured, the pending-configuration notice disappears automatically and valid submissions send via `fetch` (`POST` with `Accept: application/json`).
-5. **Important:** When `formspreeEndpoint` is empty, the form validates inputs and explicitly informs the visitor that the endpoint has not been configured yet—it never displays a fake success message.
+2. Configured channels appear automatically in both the Contact section (with one-click WhatsApp, `mailto:` email, and Copy Email actions) and the Footer.
+3. Leave any unused field as `""` to hide that channel automatically.
 
 ---
 

@@ -93,8 +93,8 @@
     gap: 1.15rem;
   }
 
-  .contact-form-panel {
-    padding: 1.4rem;
+  .contact-channel-card {
+    padding: 1.35rem;
   }
 
   .empty-state-panel {
@@ -179,8 +179,17 @@
     padding: 1.25rem;
   }
 
-  .contact-form-panel {
+  .contact-channel-card {
     padding: 1.15rem;
+  }
+
+  .channel-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .channel-card-actions .btn {
+    width: 100%;
   }
 
   .faq-trigger {

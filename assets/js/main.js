@@ -88,25 +88,73 @@
       }
     }
 
-    // Contact links & email (hide any unconfigured links)
+    // Contact links, WhatsApp & email (hide any unconfigured channels)
     let visibleChannelsCount = 0;
+
+    if (isSafeExternalUrl(contact.whatsappUrl)) {
+      const waHref = contact.whatsappUrl.trim();
+      const waDisplay = isNonEmptyString(contact.whatsappNumber)
+        ? contact.whatsappNumber.trim()
+        : "WhatsApp";
+
+      const waRow = document.getElementById("contact-whatsapp-row");
+      const waLink = document.getElementById("contact-whatsapp-link");
+      if (waRow && waLink) {
+        waLink.href = waHref;
+        waLink.textContent = waDisplay;
+        waRow.hidden = false;
+      }
+
+      const waCard = document.getElementById("channel-whatsapp-card");
+      const waBtn = document.getElementById("channel-whatsapp-btn");
+      const waNumberEl = document.getElementById("channel-whatsapp-number");
+      if (waCard && waBtn) {
+        waBtn.href = waHref;
+        waCard.hidden = false;
+        if (waNumberEl && isNonEmptyString(contact.whatsappNumber)) {
+          waNumberEl.textContent = contact.whatsappNumber.trim();
+        }
+      }
+
+      const footerWaItem = document.getElementById("footer-whatsapp-item");
+      const footerWa = document.getElementById("footer-whatsapp");
+      if (footerWaItem && footerWa) {
+        footerWa.href = waHref;
+        footerWaItem.hidden = false;
+      }
+
+      visibleChannelsCount += 1;
+    }
 
     if (isNonEmptyString(contact.email)) {
       const email = contact.email.trim();
       const mailHref = "mailto:" + email;
+      const mailSubjectHref =
+        mailHref + "?subject=" + encodeURIComponent("Project Inquiry - PHP / Laravel Development");
 
       const emailRow = document.getElementById("contact-email-row");
       const emailLink = document.getElementById("contact-email-link");
       if (emailRow && emailLink) {
-        emailLink.href = mailHref;
+        emailLink.href = mailSubjectHref;
         emailLink.textContent = email;
         emailRow.hidden = false;
+      }
+
+      const emailCard = document.getElementById("channel-email-card");
+      const emailBtn = document.getElementById("channel-email-btn");
+      const emailTextEl = document.getElementById("channel-email-address");
+      if (emailCard && emailBtn) {
+        emailBtn.href = mailSubjectHref;
+        emailCard.hidden = false;
+        if (emailTextEl) {
+          emailTextEl.textContent = email;
+        }
       }
 
       const footerEmailItem = document.getElementById("footer-email-item");
       const footerEmail = document.getElementById("footer-email");
       if (footerEmailItem && footerEmail) {
-        footerEmail.href = mailHref;
+        footerEmail.href = mailSubjectHref;
         footerEmailItem.hidden = false;
       }
 
@@ -173,12 +221,6 @@
     const emptyHint = document.getElementById("contact-links-empty-note");
     if (emptyHint && visibleChannelsCount > 0) {
       emptyHint.hidden = true;
-    }
-
-    // Formspree notice visibility
-    const formNotice = document.getElementById("form-unconfigured-notice");
-    if (formNotice && isSafeExternalUrl(contact.formspreeEndpoint)) {
-      formNotice.hidden = true;
     }
   }
 
@@ -687,172 +729,56 @@
   }
 
   /* ========================================================================
-     7. Contact Form Client-Side Validation & Formspree Integration
+     7. Copy Email Convenience Action
      ======================================================================== */
-  function initContactForm() {
-    const form = document.getElementById("contact-form");
-    if (!form) return;
+  function initDirectContactActions() {
+    const copyBtn = document.getElementById("copy-email-btn");
+    const feedbackEl = document.getElementById("copy-email-feedback");
+    const email = (config.contact && config.contact.email || "").trim();
 
-    const nameInput = document.getElementById("contact-name");
-    const emailInput = document.getElementById("contact-email");
-    const projectTypeSelect = document.getElementById("contact-project-type");
-    const descInput = document.getElementById("contact-description");
-    const submitBtn = document.getElementById("contact-submit-btn");
-    const statusBox = document.getElementById("form-status");
+    if (!copyBtn || !isNonEmptyString(email)) return;
 
-    const fields = [
-      {
-        input: nameInput,
-        errorEl: document.getElementById("error-contact-name"),
-        validate: (val) => {
-          if (!val) return "Please enter your full name.";
-          if (val.length < 2) return "Name must be at least 2 characters.";
-          return "";
-        }
-      },
-      {
-        input: emailInput,
-        errorEl: document.getElementById("error-contact-email"),
-        validate: (val) => {
-          if (!val) return "Please enter your email address.";
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-          if (!emailPattern.test(val)) return "Please enter a valid email address.";
-          return "";
-        }
-      },
-      {
-        input: projectTypeSelect,
-        errorEl: document.getElementById("error-contact-project-type"),
-        validate: (val) => {
-          if (!val) return "Please select a project type.";
-          return "";
-        }
-      },
-      {
-        input: descInput,
-        errorEl: document.getElementById("error-contact-description"),
-        validate: (val) => {
-          if (!val) return "Please provide a brief description of your project.";
-          if (val.length < 15) return "Please share at least 15 characters so I can understand your needs.";
-          return "";
+    let resetTimer = null;
+
+    copyBtn.addEventListener("click", async () => {
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch (e) {
+          copied = false;
         }
       }
-    ];
 
-    function setFieldError(field, message) {
-      if (!field.input || !field.errorEl) return;
-      field.errorEl.textContent = message;
-      if (message) {
-        field.input.classList.add("is-invalid");
-        field.input.setAttribute("aria-invalid", "true");
-      } else {
-        field.input.classList.remove("is-invalid");
-        field.input.removeAttribute("aria-invalid");
-      }
-    }
-
-    function showFormStatus(type, message) {
-      if (!statusBox) return;
-      statusBox.className = "form-status is-" + type;
-      statusBox.textContent = message;
-      statusBox.hidden = false;
-    }
-
-    fields.forEach((field) => {
-      if (!field.input) return;
-      const eventName = field.input.tagName === "SELECT" ? "change" : "input";
-      field.input.addEventListener(eventName, () => {
-        if (field.input.classList.contains("is-invalid")) {
-          const err = field.validate(field.input.value.trim());
-          setFieldError(field, err);
+      if (!copied) {
+        const tempInput = document.createElement("input");
+        tempInput.value = email;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
         }
-      });
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (statusBox) statusBox.hidden = true;
-
-      let firstInvalidInput = null;
-      let isFormValid = true;
-
-      fields.forEach((field) => {
-        if (!field.input) return;
-        const errorMsg = field.validate(field.input.value.trim());
-        setFieldError(field, errorMsg);
-        if (errorMsg) {
-          isFormValid = false;
-          if (!firstInvalidInput) firstInvalidInput = field.input;
-        }
-      });
-
-      if (!isFormValid) {
-        showFormStatus("error", "Please review and complete the highlighted required fields.");
-        if (firstInvalidInput) firstInvalidInput.focus();
-        return;
+        document.body.removeChild(tempInput);
       }
 
-      const contactCfg = config.contact || {};
-      const endpoint = isSafeExternalUrl(contactCfg.formspreeEndpoint)
-        ? contactCfg.formspreeEndpoint.trim()
-        : "";
-
-      // Never show a fake success message when no endpoint is configured
-      if (!endpoint) {
-        const directEmail = isNonEmptyString(contactCfg.email) ? contactCfg.email.trim() : "";
-        const fallbackMsg = directEmail
-          ? "Validation passed, but the online Formspree endpoint is not yet configured. Please send your inquiry directly to " +
-            directEmail +
-            "."
-          : "Validation passed, but no Formspree endpoint has been configured in assets/js/config.js yet. Configure a live Formspree form endpoint before accepting inquiries on production.";
-        showFormStatus("info", fallbackMsg);
-        return;
+      if (feedbackEl) {
+        feedbackEl.textContent = copied
+          ? "Copied " + email + " to your clipboard."
+          : "Please copy manually: " + email;
       }
 
-      const originalBtnText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending Inquiry...";
-      }
-
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          body: new FormData(form),
-          headers: {
-            Accept: "application/json"
-          }
-        });
-
-        if (response.ok) {
-          form.reset();
-          fields.forEach((field) => setFieldError(field, ""));
-          showFormStatus(
-            "success",
-            "Thank you. Your project inquiry has been submitted successfully, and I will respond shortly."
-          );
-        } else {
-          let errorDetail = "Unable to submit your inquiry right now. Please try again shortly.";
-          try {
-            const payload = await response.json();
-            if (payload && Array.isArray(payload.errors) && payload.errors.length > 0) {
-              errorDetail = payload.errors.map((e) => e.message).join(" ");
-            }
-          } catch (parseErr) {
-            // Keep generic error message
-          }
-          showFormStatus("error", errorDetail);
-        }
-      } catch (networkError) {
-        showFormStatus(
-          "error",
-          "Network error while submitting the form. Please check your connection and try again."
-        );
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
+      if (copied) {
+        copyBtn.textContent = "Email Copied";
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          copyBtn.textContent = "Copy Email Address";
+        }, 2500);
       }
     });
   }
@@ -913,7 +839,7 @@
     initFaqAccordion();
     initProjects();
     initExperienceTimeline();
-    initContactForm();
+    initDirectContactActions();
     initFooterAndScrollEffects();
   });
 })();

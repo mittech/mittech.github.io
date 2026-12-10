@@ -35,20 +35,15 @@ window.PORTFOLIO_CONFIG = {
   contact: {
     /**
      * Verified public contact channels.
-     * Leave any field as an empty string ("") to automatically hide that link.
+     * Leave any field as an empty string ("") to automatically hide that channel.
      */
     email: "mitprajapati01@gmail.com",
+    whatsappNumber: "+91 8200956829",
+    whatsappUrl:
+      "https://wa.me/918200956829?text=Hi%20Mit%2C%20I%20would%20like%20to%20discuss%20a%20PHP%20%2F%20Laravel%20project.",
     linkedinUrl: "https://www.linkedin.com/in/mit-prajapati-91b01110b",
     githubUrl: "",
-    hubstaffTalentUrl: "",
-
-    /**
-     * Formspree static form endpoint.
-     * Example: "https://formspree.io/f/xabcdefg"
-     * While empty, the form validates inputs cleanly and directs visitors
-     * to your verified email without showing a fake success message.
-     */
-    formspreeEndpoint: ""
+    hubstaffTalentUrl: ""
   },
 
   resume: {
