@@ -1,0 +1,2 @@
+# Place your verified PDF resume file in this directory (e.g., Mit-Prajapati-Resume.pdf)
+# and set `resume.path` in assets/js/config.js to enable the Download Resume button.

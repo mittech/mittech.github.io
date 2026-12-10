@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Responsive Layout Rules
+   Tested breakpoints: 320px, 375px, 425px, 768px, 1024px, 1440px, 1920px
+   ========================================================================== */
+
+/* Desktop Navigation & Header CTA (992px+) */
+@media (min-width: 992px) {
+  .primary-nav {
+    display: block;
+  }
+
+  .btn-header-cta {
+    display: inline-flex;
+  }
+
+  .mobile-menu-toggle,
+  .mobile-nav-panel {
+    display: none !important;
+  }
+}
+
+/* Large Screens (1440px+) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1240px;
+  }
+}
+
+/* Laptop / Small Desktop (<= 1199px) */
+@media (max-width: 1199.98px) {
+  .process-rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .service-detail-grid {
+    gap: 1rem 1.25rem;
+  }
+}
+
+/* Tablet Landscape & Below (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .hero-profile-card {
+    max-width: 360px;
+    margin-top: 0.75rem;
+  }
+
+  .overview-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-block {
+    padding: 3.5rem 0;
+  }
+
+  .section-header-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .expertise-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .process-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-social-wrap {
+    align-items: flex-start;
+  }
+}
+
+/* Mobile & Small Tablets (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .contact-form-panel {
+    padding: 1.4rem;
+  }
+
+  .empty-state-panel {
+    padding: 1.5rem;
+  }
+
+  .error-page-card {
+    padding: 1.65rem;
+  }
+}
+
+/* Small Mobile Screens (<= 479.98px — 320px, 375px, 425px) */
+@media (max-width: 479.98px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 2.15rem 0 2.5rem;
+  }
+
+  .availability-pill {
+    font-size: 0.72rem;
+    padding: 0.34rem 0.62rem;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: 1.78rem;
+  }
+
+  .hero-description {
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .overview-ledger {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .section-block {
+    padding: 2.75rem 0;
+  }
+
+  .process-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .meta-value {
+    text-align: left;
+  }
+
+  .experience-timeline {
+    padding-left: 1.25rem;
+    margin-left: 0.25rem;
+  }
+
+  .timeline-entry::before {
+    left: -1.68rem;
+  }
+
+  .experience-verified-summary {
+    padding: 1.25rem;
+  }
+
+  .contact-form-panel {
+    padding: 1.15rem;
+  }
+
+  .faq-trigger {
+    font-size: 0.98rem;
+    padding: 1.05rem 0;
+  }
+
+  .case-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .case-modal-header,
+  .case-modal-body {
+    padding: 1.1rem;
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" width="480" height="560" role="img" aria-label="Profile photograph placeholder for Mit Prajapati">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DDE2DF" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="560" fill="#F0F2EF"/>
+  <rect width="480" height="560" fill="url(#grid)" opacity="0.75"/>
+  <rect x="24" y="24" width="432" height="512" fill="none" stroke="#DDE2DF" stroke-width="1.5"/>
+
+  <!-- Architectural corner marks -->
+  <path d="M24 48V24h24M456 48V24h-24M24 512v24h24M456 512v24h-24" fill="none" stroke="#142D3A" stroke-width="2"/>
+
+  <!-- Subtle avatar silhouette / monogram badge -->
+  <circle cx="240" cy="230" r="78" fill="#FAF9F6" stroke="#142D3A" stroke-width="1.5"/>
+  <circle cx="240" cy="230" r="68" fill="none" stroke="#DDE2DF" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="240" y="246" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="44" font-weight="700" fill="#142D3A" letter-spacing="2">MP</text>
+
+  <!-- Accent divider -->
+  <line x1="196" y1="340" x2="284" y2="340" stroke="#B67B45" stroke-width="2"/>
+
+  <!-- Clear placeholder caption -->
+  <text x="240" y="378" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#202B33">Mit Prajapati</text>
+  <text x="240" y="402" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#647078">PROFILE_PHOTO_PLACEHOLDER</text>
+  <text x="240" y="424" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#647078">Replace via assets/js/config.js</text>
+</svg>

@@ -1,0 +1,21 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# IDE directories
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+
+# Local environment or private notes
+.env
+.env.local
+notes.local.md

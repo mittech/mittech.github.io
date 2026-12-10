@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Project case study wireframe placeholder">
+  <rect width="800" height="500" fill="#F0F2EF"/>
+  <rect x="40" y="36" width="720" height="428" rx="6" fill="#FAF9F6" stroke="#DDE2DF" stroke-width="1.5"/>
+  <rect x="40" y="36" width="720" height="36" rx="6" fill="#142D3A"/>
+  <rect x="40" y="60" width="720" height="12" fill="#142D3A"/>
+  <circle cx="64" cy="54" r="5" fill="#B67B45"/>
+  <circle cx="82" cy="54" r="5" fill="#245C53"/>
+  <circle cx="100" cy="54" r="5" fill="#647078"/>
+  <rect x="72" y="104" width="210" height="18" rx="3" fill="#142D3A" opacity="0.16"/>
+  <rect x="72" y="136" width="380" height="12" rx="3" fill="#647078" opacity="0.18"/>
+  <rect x="72" y="160" width="310" height="12" rx="3" fill="#647078" opacity="0.14"/>
+  <rect x="72" y="204" width="200" height="120" rx="4" fill="#F0F2EF" stroke="#DDE2DF"/>
+  <rect x="296" y="204" width="200" height="120" rx="4" fill="#F0F2EF" stroke="#DDE2DF"/>
+  <rect x="520" y="204" width="208" height="120" rx="4" fill="#F0F2EF" stroke="#DDE2DF"/>
+  <rect x="72" y="352" width="656" height="76" rx="4" fill="#F0F2EF" stroke="#DDE2DF"/>
+  <text x="400" y="396" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#647078">PROJECT_SCREENSHOT_PLACEHOLDER</text>
+</svg>

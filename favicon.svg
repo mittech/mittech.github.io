@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mit Prajapati monogram">
+  <rect width="64" height="64" rx="12" fill="#142D3A"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#245C53" stroke-width="1.5"/>
+  <path d="M16 44V20h5.4l6.6 13.8L34.6 20H40v24h-4.6V28.4l-5.6 11.4h-3.6l-5.6-11.4V44H16z" fill="#FAF9F6"/>
+  <path d="M44 20h6.4c3.6 0 6 2.2 6 5.6 0 3.5-2.4 5.7-6 5.7h-2.1V44H44V20zm4.3 7.8h1.8c1.4 0 2.2-.8 2.2-2.2s-.8-2.1-2.2-2.1h-1.8v4.3z" fill="#B67B45"/>
+</svg>
